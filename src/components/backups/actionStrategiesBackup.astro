@@ -1,0 +1,449 @@
+---
+
+import Modal from "./modalActionStrategies.astro";
+
+
+const modales = [
+    {
+      idDato: "modalContainer1",
+      colectiva: "Chinas Berriondas",
+      proyecto: "La Plaza De Mercado Cuenta. Narrativas De Mujeres Que Inspiran Podcasts - Se armó la berriondera",
+      tipo: "Podcasts - Se armó la berriondera",
+      contacto: "@chinas_berriondas",
+      enlace: "https://www.youtube.com/embed/SwtjhWOpUU4?si=zowvnT6Di1uqB3v2",
+      display:"none"
+    },
+    {
+      idDato: "modalContainer2",
+      colectiva: "Tayras",
+      proyecto: "Territorio Y Biodiversidad: Laboratorio Científico Y Creativo Para Adolescentes Rurales.",
+      tipo: null,
+      contacto: "@colectiva__tayras",
+      enlace: "public/Maqueta Páramo_1.pdf",
+      display:"none"
+    }
+  ];
+---
+
+<section class="action-strategies-section">
+  <h2 class="section-title">Estrategias <br /> de acción</h2>
+  <div>
+    <p class="section-text">
+      Existen diferentes estrategias de <br />
+      acción para explorar, habitar y ca- <br />
+      minar el páramo. Da click en cada <br />
+      personaje para conocer algunos<br />
+      de los proyectos.
+    </p>
+  </div>
+
+  <div class="strategies-container">
+    <!-- Audiovisual -->
+    <div class="strategy-item circle-alternativx">
+      <div class="label">
+        <span class="label-box">alternativx</span>
+      </div>
+    </div>
+
+    <!-- Pódcast -->
+    <div class="strategy-item circle-movimiento">
+      <div class="label">
+        <span class="label-box"> En Movimiento</span>
+      </div>
+    </div>
+
+    <!-- Fanzines -->
+    <div class="strategy-item circle-fanzines">
+      <div class="label">
+        <span class="label-box">Narrarnos</span>
+      </div>
+    </div>
+
+    <!-- Textos -->
+    <div class="strategy-item circle-textos">
+      <div class="label">
+        <span class="label-box">Memorias</span>
+      </div>
+    </div>
+
+    <div class="strategy-item circle-polifonias">
+      <div class="label">
+        <span class="label-box">Polifonías</span>
+      </div>
+    </div>
+
+            {modales.map( dato =>
+                <Modal class="modalComponent"  idDato={dato.idDato} video={dato.enlace}  colectiva={dato.colectiva} proyecto={dato.proyecto} contacto={dato.contacto}  />
+            )}
+
+    
+  </div>
+</section>
+
+<script>
+
+  const btnIzquierda = document.querySelector(".izquierdaDiv .izquierda");
+  const btnDerecha = document.querySelector(".derechaDiv .derecha");
+  const modalContainer1 = document.querySelector("#modalContainer1");
+  const modalContainer2 = document.querySelector("#modalContainer2");
+  const letrero = document.querySelector(".letrero");
+  letrero.style.display="none";
+
+
+  const btnVerMas = document.querySelector(".circle-alternativx");
+
+  // Mostrar el modal al hacer clic en "Ver más"
+  btnVerMas.addEventListener("click", () => {
+    modalContainer1.style.display = "flex";
+    modalContainer2.style.display = "none";
+    letrero.style.display="block";
+  });
+
+  // Mostrar modal 2
+  const mostrarDerecha = () => {
+    modalContainer1.style.display = "none";
+    modalContainer2.style.display = "flex";
+  };
+
+  // Mostrar modal 1
+  const mostrarIzquierda = () => {
+    modalContainer1.style.display = "flex";
+    modalContainer2.style.display = "none";
+  };
+
+  //Cerrar modal
+    const cerrarModal = document.getElementById("cerrarModal");
+
+  cerrarModal.addEventListener("click", () => {
+    modalContainer1.style.display = "none";
+    letrero.style.display="none";
+  });
+
+  btnIzquierda.addEventListener("click", mostrarIzquierda);
+  btnDerecha.addEventListener("click", mostrarDerecha);
+  
+</script>
+
+
+<style>
+  .modalComponent{
+    pointer-events: all;
+  }
+  .redes {
+    display: flex;
+  }
+  .circle {
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 4%;
+    width: calc(var(--alto) * 0.25 / 100);
+    height: calc(var(--alto) * 0.25 / 100);
+    background-color: rgb(207, 68, 135); /* You can change the color */
+    border-radius: 50%; /* This makes it circular */
+  }
+  .circle svg {
+    height: calc(var(--alto) * 0.2 / 100);
+  }
+
+  .izquierda {
+    width: 100%;
+  }
+
+  .derecha {
+    width: 100%;
+  }
+
+  .modalContainer {
+    position: absolute;
+    top: calc(var(--alto) * 2 / 100);
+    height: calc(var(--alto) * 4.7 / 100);
+    width: 100%;
+    z-index: 6;
+    display: flex;
+    justify-content: center;
+    display: none; /* <-- agrega esta línea */
+  }
+
+  .modal {
+    background-color: #ceb6aa;
+    width: 70%;
+    height: calc(var(--alto) * 4.7 / 100);
+    border-radius: calc(var(--alto) * 0.37 / 100);
+    display: flex;
+    flex-direction: column;
+    z-index: 15;
+  }
+  .cerrar-btn {
+  background: transparent;
+  border: none;
+  color: #183533;
+  font-weight: bold;
+  cursor: pointer;
+  width: 5vw;
+  height: 5vw;    
+  position: absolute;
+
+} 
+.pdf-viewer {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 15px;
+    pointer-events: auto; /* Permite interactuar con el PDF */
+  }
+  .ver {
+    width: 100%;
+    height: calc(var(--alto) * 0.47 / 100);
+    display: flex;
+    justify-content: flex-end;
+  }
+  .verBoton {
+    background-color: #d87a85;
+    width: 26%;
+    margin-top: calc(var(--alto) * 0.17 / 100);
+    margin-right: 2%;
+    height: calc(var(--alto) * 0.2 / 100);
+    border-radius: calc(var(--alto) * 0.37 / 100);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .verBoton span {
+    color: #183533;
+    font-size: calc(var(--alto) * 0.13 / 100);
+  }
+
+  .carrusel {
+    width: 100%;
+    height: calc(var(--alto) * 2.7 / 100);
+    display: flex;
+  }
+  .izquierdaDiv {
+    width: 10%;
+    height: calc(var(--alto) * 2.7 / 100);
+    display: flex;
+  }
+  .video {
+    width: 80%;
+    height: calc(var(--alto) * 2.7 / 100);
+    display: flex;
+    justify-content: center;
+  }
+  .video iframe {
+    width: 70%;
+    height: calc(var(--alto) * 2.7 / 100);
+    border-radius: 10px;
+  }
+  .derechaDiv {
+    width: 10%;
+    height: calc(var(--alto) * 2.7 / 100);
+    display: flex;
+  }
+
+  .izquierda {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .derecha {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .carruselTextContent {
+    width: 100%;
+    height: calc(var(--alto) * 1.3 / 100);
+    margin-top: calc(var(--alto) * 0.2 / 100);
+    display: flex;
+  }
+
+  .textContent {
+    width: 65%;
+    height: calc(var(--alto) * 1.3 / 100);
+    display: flex;
+  }
+
+  .colectiva1 {
+    margin-left: 25%;
+  }
+  .colectiva2 {
+    margin-left: 1%;
+  }
+
+  .contacto {
+    width: 35%;
+    height: calc(var(--alto) * 1.3 / 100);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .subtitle {
+    margin-left: 4%;
+    font-family: "Lato";
+    font-size: calc(var(--alto) * 0.2 / 100);
+    font-weight: bold;
+    color: #133231;
+    display: block;
+  }
+
+  .texto {
+    font-family: "Lato";
+    font-size: calc(var(--alto) * 0.15 / 100);
+    font-weight: normal;
+    color: #133231;
+    display: block;
+    margin-left: 4%;
+  }
+
+  /* .action-strategies-section */
+  .action-strategies-section {
+    display: flex;
+    position: absolute;
+    width: 100%;
+    height: calc(var(--alto) * 6.37 / 100);
+    z-index: 1;
+    top: calc(var(--alto) * 30.65 / 100);
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .section-title {
+    position: absolute;
+    top: calc(var(--alto) * 7.68 / 100);
+    right: 16.8%;
+    font-size: calc(var(--alto) * 0.38 / 100);
+    color: #eeefcc; /* Color blanco */
+  }
+  .section-text {
+    position: absolute;
+    top: calc(var(--alto) * 8.88 / 100);
+    right: 12.5%;
+    font-size: calc(var(--alto) * 0.17 / 100);
+    font-family:"Lato",sans-serif !important;
+    color: #fff; /* Color blanco */
+  }
+  .button-text {
+    position: absolute;
+    top: calc(var(--alto) * 10.2 / 100);
+    right: 21.1%;
+    font-size: calc(var(--alto) * 0.22 / 100);
+    color: #133230; /* Color blanco */
+    font-weight: bold;
+    background-color: #ecae32;
+    border-radius: 10px;
+    padding: calc(var(--alto) * 0.03 / 100) calc(var(--alto) * 0.2 / 100);
+  }
+  .button-text:hover {
+    background-color: #f6ad55; /* Color amarillo */
+    color: #fff; /* Color blanco */
+    cursor: pointer;
+    transform: scale(1.2);
+  }
+
+  .strategies-container {
+    position: relative;
+    width: 100%;
+    height: calc(var(--alto) * 6.37 / 100);
+  }
+
+  .strategy-item {
+    position: absolute;
+    display: flex;
+    align-items: center; /* Alinea el círculo y las etiquetas verticalmente */
+  }
+
+  .label {
+    display: flex;
+    flex-direction: column; /* Apila las etiquetas verticalmente */
+    gap: calc(var(--alto) * 0.07 / 100); /* Aproximación para gap: 1vh */
+  }
+
+  .label-box {
+    background-color: #f6ad55; /* Color amarillo */
+    color: #fff;
+    padding: calc(var(--alto) * 0.04 / 100) calc(var(--alto) * 0.38 / 100);
+    border-radius: calc(var(--alto) * 0.09 / 100);
+    font-size: calc(var(--alto) * 0.18 / 100);
+    font-weight: bold;
+    margin-left: calc(var(--alto) * -0.2 / 100);
+    animation: pulse 3s infinite; /* Animación de pulso */
+  }
+
+  /* Animación de pulso */
+  @keyframes pulse {
+    0% {
+      transform: scale(1); /* Tamaño normal */
+    }
+    50% {
+      transform: scale(1.2); /* Tamaño agrandado */
+    }
+    100% {
+      transform: scale(1); /* Vuelve al tamaño normal */
+    }
+  }
+
+  /* Posiciones específicas para cada esquina */
+  .circle-alternativx {
+    top: calc(var(--alto) * 1.24 / 100);
+    left: 22%;
+  }
+
+  .circle-fanzines {
+    top: calc(var(--alto) * 3.35 / 100);
+    bottom: calc(var(--alto) * -0.69 / 100);
+    left: 27.5%;
+  }
+
+  .circle-textos {
+    top: calc(var(--alto) * 3.28 / 100);
+    bottom: calc(var(--alto) * -8.63 / 100);
+    left: 26.5%;
+  }
+
+  .circle-movimiento {
+    top: calc(var(--alto) * 1.2 / 100);
+    right: 26%;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center; /* Alinea el círculo y las etiquetas verticalmente */
+  }
+  .circle-polifonias {
+    top: calc(var(--alto) * 3.2 / 100);
+    right: 22.5%;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center; /* Alinea el círculo y las etiquetas verticalmente */
+  }
+
+  .circle-podcast .label {
+    display: flex;
+    flex-direction: column; /* Apila las etiquetas verticalmente */
+    gap: calc(var(--alto) * 0.17 / 100); /* Espacio entre las etiquetas */
+  }
+
+  .circle-podcast .label-box {
+    background-color: #f6ad55; /* Color amarillo */
+    color: #fff;
+    padding: calc(var(--alto) * 0.05 / 100) calc(var(--alto) * 0.41 / 100);
+    border-radius: calc(var(--alto) * 0.09 / 100);
+    font-size: calc(var(--alto) * 0.14 / 100);
+    font-weight: bold;
+    margin-right: calc(var(--alto) * -0.08 / 100);
+    animation: pulse 3s infinite;
+  }
+
+  /* Efectos al pasar el cursor sobre la sección */
+  .strategy-item:hover .circle {
+    transform: scale(1.2); /* Agranda el círculo */
+  }
+
+  .strategy-item:hover .label {
+    opacity: 1; /* Muestra las etiquetas */
+  }
+</style>

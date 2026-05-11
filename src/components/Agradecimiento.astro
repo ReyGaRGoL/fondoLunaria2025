@@ -1,0 +1,120 @@
+---
+// No necesitas lógica JS aquí
+---
+<!--
+  Esta sección muestra un video de agradecimiento y dos párrafos de texto.
+  Todo está visualmente alineado y escalado proporcionalmente al alto de la pantalla.
+-->
+
+<section class="agradecimiento">
+  <div class="agradecimiento-bloque">
+    <!-- Título alineado a la derecha del contenedor -->
+    <h2 class="agradecimiento-titulo">Agradecimiento</h2>
+
+    <!-- Contenedor que muestra el video (reemplazar VIDEO_ID por ID real de YouTube) -->
+    <div class="video-container">
+      <iframe
+        src="https://www.youtube.com/embed/MP_dBJF-THk"
+        title="Agradecimiento"
+        frameborder="0"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <!-- Primer párrafo del texto de cierre -->
+    <p class="agradecimiento-texto">
+      Al final del camino, mirando hacia atrás agradecemos por este recorrido. Como el cóndor que sobrevuela el páramo, tenemos la mirada en el horizonte y el corazón en las posibilidades de este ecosistema, diverso y colectivo. Gracias a la lluvia constante, nos nutrimos y seguimos creciendo.
+    </p>
+
+    <!-- Segundo párrafo del mensaje final -->
+    <p class="agradecimiento-texto">
+      Abrazamos la fuerza de la juntanza y el calor del apañe que nos demuestran que hoy somos más.
+    </p>
+  </div>
+</section>
+
+<style>
+/* Contenedor general de la sección, posicionado cerca del fondo del sitio */
+.agradecimiento {
+  left: calc(var(--alto) * 0.2 / 100);
+  position: absolute; /* Permite colocarlo en una posición exacta en la pantalla */
+  top: calc(var(--alto) * 93.6 / 100); /* Se ubica al 93.5% de la altura total visible */
+  width: 60%; /* Ocupa el 60% del ancho del sitio */
+  font-family: 'Lato', sans-serif;
+  color: #f0f0d5; /* Color de texto claro para contraste con fondo oscuro */
+}
+
+/* Bloque interno que agrupa el contenido y lo centra */
+.agradecimiento-bloque {
+  width: 63%; /* Ancho relativo del bloque interior */
+  margin: 0 auto; /* Centra horizontalmente */
+  text-align: left; /* Texto alineado a la izquierda dentro del bloque */
+}
+
+/* Título "Agradecimiento", alineado a la derecha del bloque */
+.agradecimiento-titulo {
+  font-size: calc(var(--alto) * 0.3 / 100); /* Tamaño proporcional al alto de pantalla */
+  font-weight: bold;
+  color: #EDEECB; /* Tono suave para destacar */
+  margin-bottom: calc(var(--alto) * 0.3 / 100); /* Espacio entre el título y el video */
+  text-align: right; /* Alinea el título a la derecha del bloque */
+  margin-right: calc(var(--alto) * 0.3 / 100) ;
+}
+
+/* Contenedor del video, con proporciones visuales adaptativas */
+.video-container {
+  width: 95%;
+  aspect-ratio: 16 / 9; /* Mantiene la forma del video como pantalla estándar */
+  background-color: #f0f0d5; /* Color de fondo por si no carga el video */
+  border: calc(var(--alto) * 0.12 / 100) solid #f3a32f; /* Borde grueso y color destacado */
+  border-radius: calc(var(--alto) * 0.3 / 100); /* Bordes redondeados */
+  overflow: hidden; /* Oculta contenido desbordado del borde redondeado */
+  margin-bottom: calc(var(--alto) * 0.2 / 100); /* Espacio debajo del video */
+}
+
+/* Video embebido que ocupa todo el espacio del contenedor */
+.video-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none; /* Elimina borde del iframe */
+}
+
+/* Texto descriptivo debajo del video */
+.agradecimiento-texto {
+  font-size: calc(var(--alto) * 0.18 / 100); /* Escalado responsivo al alto */
+  line-height: 1.2; /* Espaciado entre líneas legible */
+  margin-top:calc(var(--alto) * 0.4 / 100) ;
+}
+
+@media (max-width: 431px) {
+  .agradecimiento {
+    width: 90%; /* Ancho del contenedor en pantallas pequeñas */
+    left: calc(var(--alto) * 0.15 / 100); /* Ajusta la posición horizontal */
+    top: calc(var(--alto) * 93.5 / 100); /* Mantiene la posición vertical */
+  }
+  .agradecimiento-texto {
+    font-size: calc(var(--alto) * 0.116 / 100); /* Tamaño de fuente adaptado a pantallas pequeñas */
+    line-height: 1.4; /* Aumenta el espaciado entre líneas para mejor legibilidad */
+    margin-top: calc(var(--alto) * 0.14 / 100); /* Ajusta el margen superior */
+    text-align: start;
+  }
+
+  .agradecimiento-bloque {
+    width: 100%; /* Ancho completo del bloque en pantallas pequeñas */
+    text-align: center; /* Centra el texto en pantallas pequeñas */
+  }
+
+  .agradecimiento-titulo {
+    text-align: center; /* Centra el título en pantallas pequeñas */
+    margin-right: 0; /* Elimina margen derecho en pantallas pequeñas */
+    margin-bottom: calc(var(--alto) * 0.1 / 100);
+  }
+  .video-container {
+    width: 92%; /* Ancho completo del video en pantallas pequeñas */
+    aspect-ratio: 16 / 9; /* Mantiene la proporción del video */
+    margin-bottom: calc(var(--alto) * 0.1 / 100); /* Ajusta el margen inferior */
+    margin-left: calc(var(--alto) * -0.01 / 100); /* Centra el video en pantallas pequeñas */
+    border: calc(var(--alto) * 0.08 / 100) solid #f3a32f; /* Borde del video en pantallas pequeñas */
+  }
+}
+</style>

@@ -1,0 +1,379 @@
+---
+import ProgressBar from "./ProgressBar.astro";
+
+const dataIngresos = [
+  {
+    text: "SALDOS DE PROYECTOS A DIC-31-2024",
+    value: "$ 10.165.693.195",
+    percentage: 44.14,
+  },
+  {
+    text: "DONANTES EUROPEOS",
+    value: "$ 4.646.551.991",
+    percentage: 20.18,
+  },
+  {
+    text: "DONANTES NORTEAMERICANOS",
+    value: "$ 6.330.098.770",
+    percentage: 27.49,
+  },
+  {
+    text: "FISCAL SPONSOR",
+    value: "$ 542.160.000",
+    percentage: 2.35,
+  },
+  {
+    text: "OTROS",
+    value: "$ 1.346.493.843",
+    percentage: 5.85,
+  },
+  {
+    text: "Total",
+    value: "$ 23.030.997.799",
+    percentage: 100,
+  },
+];
+
+const dataGastos = [
+  {
+    text: "APOYO A ORGANIZACIONES",
+    value: "$ 5.590.308.439",
+    percentage: 56,
+  },
+  {
+    text: "GASTOS PROGRAMÁTICOS",
+    value: "$ 658.665.474",
+    percentage: 7,
+  },
+  {
+    text: "DESARROLLO INSTITUCIONAL",
+    value: "$ 715.296.441",
+    percentage: 7,
+  },
+  {
+    text: "GASTOS ADMINISTRATIVOS",
+    value: "$ 1.099.009.043",
+    percentage: 11,
+  },
+  {
+    text: "INVESTIGACIÓN",
+    value: "$ 421.112.446",
+    percentage: 4,
+  },
+  {
+    text: "FISCAL SPONSOR",
+    value: "$ 545.918.110",
+    percentage: 6,
+  },
+  {
+    text: "PROYECTOS REGIONALES LATINOAMERICANOS",
+    value: "$ 894.102.717",
+    percentage: 9,
+  },
+  {
+    text: "Total",
+    value: "$ 9.924.412.670",
+    percentage: 100,
+  },
+];
+---
+
+<div class="container">
+  <div class="containerList">
+    <ul class="ingresos masEspaciado">
+      <span class="subtitilo">En mareas cambiantes, cuentas claras:</span>
+      <span class="titulo">Ingresos 2025</span>
+      {
+        dataIngresos
+          .filter((dato) => dato.text !== "Total")
+          .map((dato) => (
+            <li>
+              <ProgressBar
+                percentage={dato.percentage}
+                text={dato.text}
+                value={dato.value}
+              />
+            </li>
+          ))
+      }
+      <li>
+        <div class="total">
+          <span class=""
+            >{dataIngresos[dataIngresos.length - 1].text}</span
+          >
+          <div class="progress-container">
+            <span class="textoValor"
+              >{dataIngresos[dataIngresos.length - 1].value}</span
+            >
+            
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    {
+      /* <svg class="izquierda"   xmlns="http://www.w3.org/2000/svg" width="15%" height="15%" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6" />
+    </svg>
+
+    <svg class="derecha" xmlns="http://www.w3.org/2000/svg" width="15%" height="15%" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(180, 12, 12)">
+        <polyline points="15 18 9 12 15 6" />
+    </g>
+    </svg>*/
+    }
+  </div>
+  <div class="containerList">
+    <ul class="gastos">
+      <span class="subtitilo">En mareas cambiantes, cuentas claras:</span>
+      <span class="titulo">Gastos 2025</span>
+      {
+        dataGastos
+          .filter((dato) => dato.text !== "Total")
+          .map((dato) => (
+            <li>
+              <ProgressBar
+                percentage={dato.percentage}
+                text={dato.text}
+                value={dato.value}
+              />
+            </li>
+          ))
+      }
+      <li>
+        <div class="total">
+          <span class=""
+            >{dataGastos[dataGastos.length - 1].text}</span
+          >
+          <div class="progress-container">
+            <span class="textoValor"
+              >{dataGastos[dataGastos.length - 1].value}</span
+            >
+            
+          </div>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+</div>
+
+<style>
+
+  .total {
+
+    flex-direction: colum; 
+    justify-content: space-between; 
+    display: flex;
+        
+
+  }
+  .subtitilo {
+    color: #130842;
+    font-size: calc(var(--alto) * 0.13 / 100);
+  }
+  .titulo {
+    color: #130842;
+    font-size: calc(var(--alto) * 0.30 / 100);
+    margin-bottom: calc(var(--alto) * 0.35 / 100);
+    font-weight: bold;
+    
+
+  }
+
+  .subtitulos {
+    color: antiquewhite;
+    width: 20%;
+    display: flex;
+    justify-content: center;
+    background-color: transparent;
+    overflow: hidden;
+    height: calc(var(--alto) * 2.63 / 100);
+    z-index: 1;
+    flex-direction: column;
+    margin-left: 30%;
+    margin-top: calc(var(--alto) * 0.5 / 100);
+  }
+  .cuentas {
+    font-size: calc(var(--alto) * 0.38 / 100);
+    font-weight: bold;
+    display: block;
+    white-space: pre-line;
+  }
+
+  .nacimientos {
+    font-size: calc(var(--alto) * 0.24 / 100);
+    font-weight: bold;
+    display: block;
+    white-space: pre-line;
+  }
+
+  span {
+    color: #eeefcc;
+    font-size: calc(var(--alto) * 0.17 / 100);
+  }
+
+  .izquierda {
+    display: none;
+    position: absolute;
+    left: 8%;
+  }
+
+  .derecha {
+    position: absolute;
+    left: 48%;
+  }
+
+  svg {
+    width: 8vw;
+    z-index: 2;
+    cursor: pointer;
+    display: block;
+  }
+
+  .ingresos {
+  }
+  .gastos {
+  }
+
+  ul {
+    width: 75%;
+    list-style-type: none; /* Elimina los puntos */
+    padding: 0; /* Elimina el espacio de sangría */
+    margin: 0; /* Elimina el margen por defecto */
+    flex-direction: column;
+    justify-content: center;
+    display: flex;
+    gap: calc(var(--alto) * 0.12 / 100);
+    z-index: 2;
+  }
+
+  .masEspaciado {
+    gap: calc(var(--alto) * 0.16 / 100);
+  }
+
+  .containerList {
+    width: 36%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    overflow: hidden;
+    margin-top: calc(var(--alto) * 0.43 / 100);
+  }
+
+  .container {
+    position: absolute;
+    top: calc(var(--alto) * 23.87 / 100);
+    width: 100%;
+    display: flex;
+    overflow: hidden;
+    align-items: start;
+    justify-content: space-around;
+  }
+
+
+  
+    /* Tus estilos aquí 
+  @media (max-width: 431px) {
+
+    .ingresos {
+      margin-top: calc(var(--alto) * 0.4 / 100);
+    }
+
+    .gastos {
+      display: flex;
+      margin-top: calc(var(--alto) * 2.2 / 100);
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      top: calc(var(--alto) * 11.85 / 100);
+      height: calc(var(--alto) * 11 / 100);
+    }
+
+    .containerList {
+      flex-direction: column;
+      width: 90%;
+      height: calc(var(--alto) * 10.6 / 100);
+      order: 2;
+      justify-content: start;
+      margin-top: calc(var(--alto) * -0.28 / 100);
+      margin-left: 5%;
+    }
+
+    .container .br {
+      display: none;
+    }
+
+    .cuentas {
+      font-size: calc(var(--alto) * 0.26 / 100);
+    }
+
+    .nacimientos {
+      font-size: calc(var(--alto) * 0.2 / 100);
+    }
+
+    .subtitulos {
+      width: 80%;
+      height: calc(var(--alto) * 1.23 / 100);
+      margin-left: 15%;
+      order: 1;
+      margin-top: calc(var(--alto) * 0.8 / 100);
+    }
+    .titulo {
+      font-size: calc(var(--alto) * 0.18 / 100);
+      font-weight: bold;
+    }
+
+    ul {
+      height: calc(var(--alto) * 3 / 100);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: calc(var(--alto) * 0.06 / 100);
+      z-index: 2;
+    }
+
+    svg {
+      display: none;
+    }
+  }
+    */
+</style>
+
+<script>
+  /*
+  const btnIzquierda = document.querySelector(
+    ".izquierda",
+  ) as HTMLElement | null;
+  const btnDerecha = document.querySelector(".derecha") as HTMLElement | null;
+
+  const listaIzquierda = document.querySelector(
+    ".ingresos",
+  ) as HTMLElement | null;
+  const listaDerecha = document.querySelector(".gastos") as HTMLElement | null;
+
+  if (listaIzquierda) {
+    listaIzquierda.style.display = "flex";
+  }
+
+  const mostrarGastos = () => {
+    if (btnDerecha) btnDerecha.style.display = "none";
+    if (btnIzquierda) btnIzquierda.style.display = "block";
+    if (listaIzquierda) listaIzquierda.style.display = "none";
+    if (listaDerecha) listaDerecha.style.display = "flex";
+  };
+
+  const mostrarIngresos = () => {
+    if (btnDerecha) btnDerecha.style.display = "block";
+    if (btnIzquierda) btnIzquierda.style.display = "none";
+    if (listaIzquierda) listaIzquierda.style.display = "flex";
+    if (listaDerecha) listaDerecha.style.display = "none";
+  };
+
+  if (btnIzquierda) btnIzquierda.addEventListener("click", mostrarIngresos);
+  if (btnDerecha) btnDerecha.addEventListener("click", mostrarGastos);
+  */
+</script>

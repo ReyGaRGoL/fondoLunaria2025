@@ -1,0 +1,247 @@
+---
+/**
+ * ProgramOverview.astro.ts
+ * --------------------------------
+ * Componente responsivo y accesible que presenta un listado de programas.
+ * Se ha renombrado a `.astro.ts` para habilitar TypeScript y evitar errores
+ * de tipo implícito (`any`).
+ *
+ * Props esperadas (`programs`): Array de objetos con las siguientes llaves:
+ *   id           : string   → identificador único (se utiliza como `id` del <article>)
+ *   title        : string   → nombre del programa
+ *   proposals    : number   → cantidad de propuestas asociadas
+ *   description  : string   → texto extendido que se muestra al desplegar
+ *   icon         : string   → ruta o URL de la imagen usada en el ícono circular
+ *   color?       : string   → color hexadecimal (opcional) para el fondo del ícono
+ *
+ * NOTA 💡
+ * - Si no deseas usar TypeScript, vuelve a cambiar la extensión a `.astro` y
+ *   elimina las anotaciones de tipo.
+ * - La tipografía por defecto se hereda de `src/layouts/Layout.astro`, la cual
+ *   define `--font-body` como *Lato*. Si esa variable no existe, se usa la
+ *   familia de sistema como fallback.
+ */
+
+interface Program {
+  id: string;
+  title: string;
+  proposals: number;
+  description: string;
+  icon: string;
+  color?: string;
+}
+
+const programs: Program[] = [
+  {
+    id: 'libertad-democracia',
+    title: 'Libertad y democracia',
+    proposals: 78,
+    description: `En el camino hay niebla que no permite visualizar con claridad el horizonte, por eso apoyamos iniciativas que disipan y mejoran las condiciones del trayecto y fortalecen la democracia a través de la promoción de la autonomía y el derecho al cuerpo; la defensa de los derechos de las personas LBTIQ+; colectivas que impulsan estrategias que contrarrestan discursos y narrativas fundamentalistas y que construyen espacios que abrazan a las familias en toda su diversidad.`,
+    icon: 'assets/visualImages/env-mushroom-red.webp',
+    color: '#FDB71E'
+  },
+  {
+    id: 'autonomia-sostenibilidad',
+    title: 'Autonomía, derechos y sostenibilidad',
+    proposals: 78,
+    description: `Reconocemos que nuestro ecosistema está constantemente amenazado por industrias y maquinaria que busca extraer la riqueza de nuestro suelo y atentar contra la vida, por eso también encontramos colectivas y organizaciones que le apuestan a la defensa y preservación del territorio; colectivas dispuestas a defender y fomentar una vida libre de cualquier tipo de violencia y que construyen estrategias para la paz. Y también colectivas que, si bien caminan senderos inestables, reafirman su autonomía y sostenibilidad colectiva.`,
+    icon: 'assets/visualImages/env-plant-leaves.webp',
+    color: '#D87A85'
+  }
+];
+---
+
+<section class="program-overview">
+  <h2 class="program-heading">Programas</h2>
+
+  {programs.map((p) => (
+    <article class="program-card" id={p.id}>
+      <!-- Encabezado con ícono -->
+      <button class="program-header" aria-expanded="false">
+        <span class="program-icon" style={`--circle-bg:${p.color ?? '#FDB71E'}`}>
+          <img src={p.icon} alt="" />
+        </span>
+        <span class="program-meta">
+          <strong class="program-title">{p.title}</strong>
+          <span class="program-count">{p.proposals} propuestas</span>
+        </span>
+      </button>
+
+      <!-- Panel colapsable -->
+      <div class="program-detail">
+        <p>{p.description}</p>
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+/* ------------------------------------------------------------------ */
+/*  PROGRAM-OVERVIEW – VARIABLES LOCALES                              */
+/* ------------------------------------------------------------------ */
+.program-overview{
+  position     : absolute;
+  top          : calc(var(--alto) * 28 / 100);
+  left         : calc(var(--alto) * 6/ 100);
+  inline-size  : calc(100vw - 24vw);
+
+  /* Paleta corporativa (sólo vive dentro de este scope)             */
+  --verde-fondo : #2b3a25;
+  --verde-borde : #3b5a54;
+  --gris-verde  : #a7b6b2;
+  --amarillo    : #f5b32a;
+  --rosa        : #d87a85;
+  --arena       : #EDEECB; 
+
+  /* Tipografía heredada o fallback */
+  font-family   : var(--arena, 'Lato', sans-serif);
+  color         : var(--arena);
+}
+
+/* ------------------------------------------------------------------ */
+/*  TITULAR                                                           */
+/* ------------------------------------------------------------------ */
+.program-heading{
+  font: 700 2.25rem/1.15 var(--font-body, 'Lato', sans-serif);
+  margin-block: 0 1.5rem;
+;
+}
+
+/* ------------------------------------------------------------------ */
+/*  CARD                                                              */
+/* ------------------------------------------------------------------ */
+.program-card{
+  margin-block-end: 2.25rem;
+  position        : relative;
+}
+
+/* ------------------------------------------------------------------ */
+/*  BOTÓN CABECERA (colapsable)                                       */
+/* ------------------------------------------------------------------ */
+.program-header{
+  all          : unset;          /* Reseteo accesible                */
+  display      : flex;
+  gap          : 1.25rem;
+  cursor       : pointer;
+  align-items  : flex-start;
+  user-select  : none;
+  transition   : transform .2s ease;
+
+  /* Estado accesible             */
+  &:hover,
+  &:focus-visible{ transform: translateY(-2px);}
+}
+
+.program-icon{
+  --_size  : 70px; /* Tamaño del ícono circular */
+  inline-size : var(--_size);
+  block-size  : var(--_size);
+  flex        : 0 0 var(--_size);
+
+  display     : grid;
+  place-items : center;
+
+  border-radius : 50%;
+  background    : var(--circle-bg, var(--amarillo));
+  box-shadow    : 0 0 0 1px var(--verde-borde);
+
+  & img{
+    inline-size : 90%;
+    block-size  : 90%;
+    object-fit  : contain;
+  }
+}
+
+.program-title{
+  font: 600 1.5rem/1.25 var(--font-body, 'Lato', sans-serif);
+  display: block;
+  max-width: 20ch;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.program-count{
+  font-size : 1.125rem;
+  line-height: 1.25;
+  opacity   : .85;
+}
+
+/* ------------------------------------------------------------------ */
+/*  PANEL DETALLE (tooltip)                                           */
+/* ------------------------------------------------------------------ */
+.program-detail{
+  /* posicionamiento relativo al card */
+  margin-inline-start : calc(64px + 1.25rem);
+  margin-block-start  : 1rem;
+  padding             : 1rem 1.25rem;
+
+  display: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  max-inline-size : 28rem;
+
+  color           : #fff;
+  background      : color-mix(in srgb, var(--verde-fondo) 70%, transparent);
+  border          : 2px solid var(--verde-borde);
+  border-radius   : .5rem;
+  backdrop-filter : blur(2px);
+
+  position : relative;
+  transition: opacity .2s ease;
+
+  /* “flecha” */
+  &::before{
+    content: '';
+    position: absolute;
+    inline-size : .75rem;
+    block-size  : .75rem;
+    inset-block-start : 0;
+    inset-inline-start: 3rem;
+
+    background : inherit;
+    border-block-start : 2px solid var(--verde-borde);
+    border-inline-start: 2px solid var(--verde-borde);
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  .program-card:hover .program-detail {
+  display: block;
+  opacity: 1;
+  }
+
+}
+
+/* ------------------------------------------------------------------ */
+/*  INTERACCIONES                                                    */
+/*  (hover sólo para dispositivos con cursor)                         */
+/* ------------------------------------------------------------------ */
+
+
+/*  Preferencia de usuario “reduce-motion”                           */
+@media (prefers-reduced-motion: reduce){
+  .program-header{ transition: none; }
+  .program-detail{ transition: none; }
+}
+</style>
+
+
+<script is:inline>
+/**
+ * Manejador global de clics:
+ * - Localiza el botón presionado.
+ * - Alterna los atributos `aria-expanded` y `hidden`
+ *   para mostrar/ocultar el detalle correspondiente.
+ */
+addEventListener('click', (e) => {
+  const btn = e.target.closest('.program-header');
+  if (!btn) return;
+
+  const detail = btn.parentElement.querySelector('.program-detail');
+  if (!detail) return;
+
+  const expanded = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', String(!expanded));
+  detail.hidden = expanded; // Alterna el atributo `hidden`
+});
+</script>

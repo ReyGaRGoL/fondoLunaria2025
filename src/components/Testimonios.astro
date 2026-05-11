@@ -1,0 +1,590 @@
+---
+/**
+ * Array de testimonios.
+ * Cada objeto representa una persona/colectiva con:
+ * - imagen: URL del avatar o imagen asociada
+ * - nombre: nombre del colectivo o persona
+ * - cargo: ubicación o título relevante
+ * - testimonio: mensaje completo narrativo
+ */
+
+const testimonios = [
+  {
+    imagen: "assets/visualImages/testimonial-character-1.webp",
+    nombre: "Colectivo de trabajo por las mujeres privadas de la libertad",
+    cargo: "Bogotá",
+    testimonio:
+      "Tengo 38 años, y desde hace más de cuatro años estoy privada de mi libertad en la Cárcel Buen Pastor. Soy prisionera política. No he cometido un crimen, pero vivo bajo el peso de un sistema que me acusa por luchar por mis derechos y los de mi gente. Estuve en las calles, organizando, luchando por la justicia social, por la paz. Pero mi voz fue silenciada, mi activismo criminalizado, y terminé aquí, tras ser arrestada en medio de una protesta, con acusaciones falsas y un proceso judicial plagado de irregularidades. Al principio, todo fue confusión y desesperación. En el momento de mi detención, no entendía cómo mi vida había dado ese giro tan abrupto. No podía creer que, de un día para otro, todo lo que había conocido se desmoronara. Mis amigos, mis compañeros de lucha, mi familia, se convirtieron en voces lejanas. Lo único que quedó claro era mi condena, el encierro, el silencio impuesto por quienes temen a la verdad. La cárcel es un lugar donde el olvido te acecha. Los días se vuelven interminables y los muros parecen susurrar que estás fuera del mapa, que no eres importante. Para el Estado, eres solo una prionera política, un expediente más. Para ellos, tus derechos son secundarios, tu dignidad no cuenta. Aquí no se escuchan las razones, ni los principios que te trajeron a este lugar. Solo se escucha el ruido del encierro y la indiferencia. Pero no todo ha sido oscuridad. En medio de este aislamiento, algo inesperado comenzó a cambiar. Un grupo de mujeres de la Fundación Comité de Solidaridad con los Presos Políticos junto con la Colectiva de Trabajo por las Mujeres Privadas de la Libertad llegó a visitarnos. Al principio, pensaba que sería como todas las visitas: otra ONG que se presenta, nos ofrece un poco de apoyo moral y luego se va. Pero no fue así. Ellas no vinieron solo a darnos palabras vacías de consuelo. Ellas llegaron a escucharnos, a reconocer nuestras luchas y a enseñarnos que, incluso aquí, en este lugar de castigo, tenemos derechos. Derechos que no dependen de ser prisioneras políticas, sino de ser mujeres. Uno de los talleres más impactantes que tuvimos fue sobre los derechos sexuales y reproductivos. Nos hablaron sobre el derecho a decidir sobre nuestros cuerpos, sobre la importancia de la autonomía, incluso dentro de las paredes de la prisión. Al principio, me costó entenderlo. Durante mucho tiempo, me había visto a mí misma como una simple prisionera: sin valor, sin voz. Pero esa charla cambió algo dentro de mí. Me di cuenta de que, aunque estuviera aquí, no debía renunciar a mi derecho a decidir sobre mi cuerpo, sobre mi salud, sobre mi vida. Recuerdo especialmente un ejercicio en el que nos pedían escribir sobre nuestra identidad. No fue fácil. Durante tanto tiempo, me habían reducido a mi condición de prisionera. Pero ese ejercicio me permitió recordar quién era antes de estar aquí, cómo luchaba por la justicia, cómo soñaba con un país libre de opresión. Redescubrí la mujer que soy, la que nunca dejará de luchar, la que sigue firme en sus convicciones, a pesar de estar tras las rejas. Poco a poco, comencé a entender que esta lucha no es solo por la libertad física, sino también por la libertad de pensamiento, de dignidad, de cuerpo. Las sesiones con las voluntarias de la fundación me ayudaron a reafirmar que nuestras voces importan, que nuestra lucha no está perdida solo porque nos encuentren encarceladas. A través de esos talleres, aprendí a exigir mis derechos y, más importante aún, a reconocer mi valor como mujer. Nadie, ni siquiera el Estado, puede arrebatarnos nuestra humanidad. A pesar de la opresión, de las largas horas de encierro, de la injusticia que nos rodea, he encontrado en este espacio algo que no esperaba: resistencia. Aquí, en la cárcel, en medio del dolor y la impotencia, sigo creyendo que mi voz tiene poder. Aprendí a hablar de mis derechos, a exigir que se respeten, a no permitir que mi cuerpo sea tratado como un objeto de abuso o indiferencia. Y aunque sigo siendo prisionera política, y mis días están marcados por la incertidumbre de un juicio que nunca llega a su fin, sé que esta cárcel no me define. Lo que define mi vida son mis principios, mis luchas, y la dignidad que he logrado recuperar gracias al apoyo de quienes, como las mujeres de la fundación, nos enseñan que no estamos solas. Que nuestra libertad, aunque restringida en el cuerpo, sigue viva en nuestras ideas y en nuestra resistencia. Porque la cárcel puede intentar robarme la libertad física, pero mi espíritu sigue libre, sigue luchando por un futuro mejor. Y eso, nadie me lo puede quitar.",
+  },
+  {
+    imagen: "assets/visualImages/testimonial-character-2.webp",
+    nombre: "Chirimijas",
+    cargo: "Popayán, Cauca",
+    testimonio:
+      "En el encuentro con Chirimijas dialogamos sobre la defensa del Territorio reconociendo nuestrxs cuerpxs como primer territorio y como la música y las mujeres cuidan del agua y el medio ambiente por medio de diferentes prácticas tanto culturales y artísticas como políticas y reivindicativas en torno al Cuidado y Defensa del Territorio. Finalmente, me sentí muy tranquila, en un espacio muy seguro donde podía expresarme y sentirme cómoda con otras personas, donde intercambiamos sentires, pensares e ideas, fue un espacio para poder redescubrir mi talento en la escritura y composición, al igual que me hizo sentir que conecté con mujeres distintas a mí, pero qué teníamos en común ese espíritu de lucha y amor por el arte. Segura, tranquila y rodeada de seres poderosos.",
+  },
+  {
+    imagen: "assets/visualImages/testimonial-character-3.webp",
+    nombre: "Asociación Guanga, Hilando en dualidad",
+    cargo: "Ipiales, Nariño",
+    testimonio:
+      "Agradezco profundamente a la Asociación Guanga y Fondo Lunaria por las valiosas enseñanzas y aprendizajes que me han brindado. Como mujer indígena, he encontrado en esta asociación un espacio seguro y enriquecedor para descubrir mis derechos y vocaciones. En un momento en que es más necesario que nunca que las mujeres indígenas conozcan y ejerzan sus derechos, la Asociación Guanga ha sido un faro de luz y guía en mi camino. Pero más allá de eso, me han enseñado a valorar y amar mi propia identidad, a estar en paz conmigo misma y a encontrar mi lugar en el mundo. Mi gratitud es infinita hacia la Asociación Guanga y Fondo Lunaria por haberme brindado esta oportunidad de crecimiento y empoderamiento. Espero que mi experiencia pueda inspirar a otras mujeres indígenas a unirse a esta noble causa y a descubrir su propio potencial”- Mujer indígena, 16 años.",
+  },
+  {
+    imagen: "assets/visualImages/testimonial-character-4.webp",
+    nombre: "Colectiva: Somos Rebulú",
+    cargo: "Pereira, Risaralda",
+    testimonio:
+      "El proyecto, desde el momento en que inició hasta que terminó, fue muy enriquecedor para mí. Me dio la oportunidad de reconectarme más con esa parte de mujer negra que tengo y que muchas veces dejaba reprimir por querer encajar dentro de los estándares sociales. Este proyecto me permitió sentir y dejar de cohibirme de esas cosas que cargo, y la verdad, causó un impacto muy grande en mi vida. Desde que salí del proyecto, pude empezar a implementar todas estas herramientas que me proporcionaron desde el inicio, tanto para mi vida personal como para mejorar muchas cosas en ella, incluyendo mi proyecto propio y colectivo” - Participante activa del proyecto",
+  },
+  {
+    imagen: "assets/visualImages/testimonial-character-5.webp",
+    nombre: "Corporación Transfeminista, Furia Marica",
+    cargo: "Popayán, Cauca",
+    testimonio:
+      "Soy un hombre trans que ha luchado durante mucho tiempo por el reconocimiento y la visibilidad. Saber que es posible lograr grandes cosas para transformar el mundo desde el amor y el interés de personas comprometidas con un cambio significativo me llena de felicidad. Hablar de salud sexual y reproductiva es también hablar de nuestros cuerpos sin estigmas ni vergüenza, ya que históricamente, los cuerpos trans han sido ignorados e invisibilizados. Hoy, me alegra profundamente que las personas trans jóvenes puedan contar con referentes, así como con espacios seguros donde expresar sus miedos y, al mismo tiempo, compartir aquello que nos hace felices y que podemos disfrutar plenamente”. - hombre trans de 34 años.",
+  },
+  {
+    imagen: "assets/visualImages/testimonial-character-6.webp",
+    nombre: "Molécula verde.",
+    cargo: "Neiva, Huila",
+    testimonio:
+      "La Red de Mujeres Huilenses por la Defensa de la Vida y la Diversidad es esto que empezamos a tejer entre todas, diferentes chicas, mujeres, niñas de diferentes municipios del Huila, de todo el departamento, en el que empezamos a compartir, a reconocer y visibilizar todos los procesos que cada una lleva desde su territorio, para así mismo, seguir tejiendo y conectando y abarcar un mayor espacio, en cuanto a justicia climática, acciones climáticas, acciones ambientales, acciones sociales y participación política.",
+  },
+  {
+    imagen: "assets/visualImages/testimonial-character-7.webp",
+    nombre: "Colectiva Amarilla, Rosa y Púrpura",
+    cargo: "Saravena, Arauca",
+    testimonio:
+      "“A mí lo que más me ha gustado es jugar y aprender… Aprender sobre la violencia para poder decirle a mi mamá también… Que las niñas también somos valientes y podemos jugar al fútbol, y otras cosas. Que todo trabajo es importante y el de las mamás”.  Niña, 11 años",
+  },
+  {
+    imagen: "assets/visualImages/testimonial-character-8.webp",
+    nombre: "Colectivo Arte del Ser",
+    cargo: "Ibagué, Tolima",
+    testimonio:
+      "“Amigas, yo creo que nosotras las maricas, las lesbianas y los trans construimos paz en las cárceles cuando luchamos y protestamos por nuestros derechos ante la guardia y con los demás presos. Cuando podemos celebrar el día del orgullo sin miedo y que nos respeten nuestros derechos ha sido una de nuestras mayores aventuras jajaja… Pero aquí estamos y seguiremos siendo vistas y reconocidas, porque apostar a la paz luego de conocer todo en lo que podríamos aportar puede ser una meta”. “Soy mujer trans y estoy privada de la libertad en el complejo penitenciario de Guaduas. Estoy nerviosa porque nunca me habían pedido enviar un mensaje jaja, bueno pues… creo que el proyecto nos ayudó a todas nosotras a ver y reconocer que la cantidad de veces que hemos sido víctimas de tratos crueles e inhumanos y siempre los habíamos dejado pasar, creo que mmm muchas veces nos autocastigamos por la razón en la que estemos aquí y dejamos pasar como nos hacen sentir todos los días. Ahora que aprendí voy a exigir más mis derechos, protegeré en lo que más pueda a mis compañeritas y compañeritos. Seguiremos aquí como dicen los del colectivo Arte de Ser en pie de lucha, hasta que la dignidad sea costumbre. Gracias por apoyarnos”",
+  },
+  {
+    imagen: "assets/visualImages/testimonial-character-9.webp",
+    nombre: "Untu Raíces",
+    cargo: "Cartagena, Bolívar",
+    testimonio:
+      "“El movimiento de mujeres negras me ha enseñado sobre las luchas raciales y barriales; me han enseñado sobre fuerza y resistencia, sobre el autorreconocimiento, a buscar más sobre mis orígenes y construir mi identidad como una mujer negra y barrial de la ciudad de Cartagena. Participar incluso en la elaboración del libro, ha sido importante para mí desarrollo personal; incluso, haber tenido la oportunidad de ir a Brasil a hablar sobre nuestras luchas, nuestras incidencias y nuestro libro fue un momento trascendental en mi vida y en lo que estoy construyendo como mujer lideresa, ha sido un espacio gratificante para mí.” “Soy mujer trans y estoy privada de la libertad en el complejo penitenciario de Guaduas. Estoy nerviosa porque nunca me habían pedido enviar un mensaje jaja, bueno pues… creo que el proyecto nos ayudó a todas nosotras a ver y reconocer que la cantidad de veces que hemos sido víctimas de tratos crueles e inhumanos y siempre los habíamos dejado pasar, creo que mmm muchas veces nos autocastigamos por la razón en la que estemos aquí y dejamos pasar como nos hacen sentir todos los días. Ahora que aprendí voy a exigir más mis derechos, protegeré en lo que más pueda a mis compañeritas y compañeritos. Seguiremos aquí como dicen los del colectivo Arte de Ser en pie de lucha, hasta que la dignidad sea costumbre. Gracias por apoyarnos”",
+  },
+];
+---
+
+<!-- ======================================================================
+     COMPONENTE: Testimonials Carousel
+     Descripción: Carrusel de testimonios con rotación automática, flechas
+     manuales e indicadores.  *Todas las clases/IDs están en inglés para
+     evitar colisiones;  los textos visibles permanecen en español.*
+     ====================================================================== --><!-- ===================== 1. ESTRUCTURA HTML / JSX ====================== --><!-- Sección principal del carrusel -->
+<section class="testimonials-wrapper testimonials-section">
+  <!-- Título visible (mantener saltos de línea) -->
+  <span class="testimonials-title">
+    Lo que brota <br /> de la palabra...
+  </span>
+
+  <!-- Contenedor global: flechas + carrusel -->
+  <div class="testimonials-container">
+    <!-- Flecha izquierda -->
+    <svg
+      class="arrow-left"
+      xmlns="http://www.w3.org/2000/svg"
+      width="6%"
+      height="6%"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#F5A623"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+
+    <!-- Carrusel de tarjetas (una visible) -->
+    <div class="testimonials-carousel">
+      {/* Mapeo del array ⇒ tarjeta individual */}
+      {
+        testimonios.map((item, idx) => (
+          <div class="testimonial-card" data-index={idx}>
+            <div class="testimonial-avatar-container">
+              <div class="testimonial-avatar">
+                <img src={item.imagen} alt="" />
+              </div>
+              <div class="testimonial-info">
+                <div class="testimonial-name-role">
+                  <span class="testimonial-name">{item.nombre}</span>
+                  <span class="testimonial-role">{item.cargo}</span>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-content">
+              <p class="quote">{item.testimonio}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Flecha derecha -->
+    <svg
+      class="arrow-right"
+      xmlns="http://www.w3.org/2000/svg"
+      width="6%"
+      height="6%"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#F5A623"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <g transform="rotate(180, 12, 12)">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Indicadores inferiores -->
+  <div class="indicators">
+    {
+      testimonios.map((_, idx) => (
+        <button
+          class="indicator"
+          data-index={idx}
+          aria-label={`Ir al testimonio ${idx + 1}`}
+        />
+      ))
+    }
+  </div>
+</section>
+
+<!-- ===================== 2. ESTILOS CSS =============================== -->
+<style>
+  /* ------------------------------------------------------------------
+   1. Contenedor general y título
+------------------------------------------------------------------ */
+  .testimonials-wrapper {
+    width: 100%;
+    position: absolute;
+    top: calc(var(--alto) * 43 / 100);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .testimonials-title {
+    color: #eeefcc;
+    font-size: calc(var(--alto) * 0.32 / 100);
+    margin: 0 0 calc(var(--alto) * 0.3 / 100) calc(var(--alto) * 2 / 100);
+    font-weight: 800;
+    ;
+  }
+
+  .testimonial-name-role {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    color: #133231;
+   
+  }
+
+  .testimonial-name {
+    font-weight: bold;
+    font-size: calc(var(--alto) * 0.18 / 100);
+    padding-bottom:  calc(var(--alto) * 0.10 / 100);
+  }
+
+  .testimonial-role {
+    font-style: italic;
+    font-weight: 300;
+    font-size: calc(var(--alto) * 0.14 / 100);
+  }
+
+  /* ------------------------------------------------------------------
+   2. Carrusel + flechas
+------------------------------------------------------------------ */
+  .testimonials-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: calc(var(--alto) * 0.19 / 100);
+  }
+
+  .arrow-left,
+  .arrow-right {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .arrow-left:hover,
+  .arrow-right:hover {
+    transform: scale(1.1);
+  }
+
+  /* ------------------------------------------------------------------
+   3. Viewport del carrusel
+------------------------------------------------------------------ */
+  .testimonials-carousel {
+    overflow: hidden;
+    position: relative;
+    width: calc(var(--alto) * 8.44 / 100);
+  }
+
+  /* ------------------------------------------------------------------
+   4. Tarjeta individual
+------------------------------------------------------------------ */
+  .testimonial-card {
+    top: calc(var(--alto) * 5.05 / 100);
+    display: flex;
+    padding: calc(var(--alto) * 0.12 / 100);
+    background: #a99c93;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    min-height: calc(var(--alto) * 3.3 / 100);
+  }
+
+  /* ------------------------------------------------------------------
+   5. Avatar + datos
+------------------------------------------------------------------ */
+  .testimonial-avatar-container {
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--alto) * 0.16 / 100);
+    margin-top: calc(var(--alto) * 0.35 / 100);
+  }
+
+  .testimonial-avatar {
+    width: calc(var(--alto) * 1.5 / 100);
+    height: calc(var(--alto) * 1.5 / 100);
+    border-radius: 50%;
+    overflow: hidden;
+    background: #ffd700;
+  }
+  .testimonial-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .testimonial-info {
+    width: 80%;
+    text-align: left;
+    font-family: "Lato", sans-serif;
+    font-size: calc(var(--alto) * 0.35 / 100);
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+    font-weight: 800;
+  }
+  .testimonial-info h3 {
+    margin: 0 0 calc(var(--alto) * 0.1 / 100);
+    font-size: calc(var(--alto) * 0.18 / 100);
+    font-weight: 600;
+    color: #133231;
+    letter-spacing: 0.8px;
+  }
+  .testimonial-info .cargo {
+    color: #000;
+    font-family: "Lato-Light", sans-serif;
+    font-size: calc(var(--alto) * 0.12 / 100);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+  }
+
+  /* ------------------------------------------------------------------
+   6. Contenido del testimonio
+------------------------------------------------------------------ */
+  .testimonial-content {
+    width: 65%;
+    height: calc(var(--alto) * 3.2 / 100);
+    overflow-y: scroll;
+    scrollbar-color: #6a8d9d #a39f9f; /* Firefox */
+  }
+
+  /* WebKit scrollbar */
+  .testimonial-content::-webkit-scrollbar {
+    width: calc(var(--alto) * 0.45 / 100);
+  }
+  .testimonial-content::-webkit-scrollbar-track {
+    background: #a39f9f;
+    margin-right: calc(var(--alto) * 0.29 / 100);
+  }
+  .testimonial-content::-webkit-scrollbar-thumb {
+    background: #6a8d9d;
+    border-radius: calc(var(--alto) * 0.09 / 100);
+    border: calc(var(--alto) * 0.17 / 100) solid #a39f9f;
+  }
+
+  /* Párrafo */
+  .quote {
+    font-family: "Lato-Light", sans-serif;
+    font-size: calc(var(--alto) * 0.198 / 100);
+    line-height: calc(var(--alto) * 0.3 / 100);
+    color: #133231;
+    letter-spacing: 1px;
+    margin-right: calc(var(--alto) * 0.18 / 100);
+    word-break: break-word;
+  }
+
+  /* ------------------------------------------------------------------
+   7. Indicadores
+------------------------------------------------------------------ */
+  .indicators {
+    display: flex;
+    justify-content: center;
+    gap: calc(var(--alto) * 0.06 / 100);
+    padding: calc(var(--alto) * 0.06 / 100);
+    margin: calc(var(--alto) * 0.06 / 100) auto 0;
+    background: transparent;
+    border-radius: 0.3rem;
+  }
+  .indicator {
+    width: calc(var(--alto) * 0.09 / 100);
+    height: calc(var(--alto) * 0.09 / 100);
+    border-radius: 50%;
+    background: #8b8b8b;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .indicator.active {
+    background: #ffd700;
+  }
+
+  /* ------------------------------------------------------------------
+   8. Decoración esquina (triángulo)
+------------------------------------------------------------------ */
+  .testimonials-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: calc(var(--alto) * 1.21 / 100);
+    height: calc(var(--alto) * 1.21 / 100);
+    background: #c5d86d;
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+  }
+
+@media (max-width: 431px) {
+  /* Título del carrusel */
+  .testimonials-title {
+    display: block;
+    align-self: center;
+    font-size: calc(var(--alto) * 0.26 / 100);
+    margin: 0 0 calc(var(--alto) * 0.2 / 100);
+  }
+
+  /* Información del colectivo */
+  .testimonial-name {
+    font-weight: bold;
+    font-size: calc(var(--alto) * 0.14 / 100);
+    line-height: 1.1;
+    padding-bottom: calc(var(--alto) * 0.03 / 100);
+  }
+
+  .testimonial-role {
+    font-style: italic;
+    font-weight: 300;
+    font-size: calc(var(--alto) * 0.12 / 100);
+    opacity: 0.8;
+  }
+
+  /* Avatar */
+  .testimonial-avatar {
+    width: calc(var(--alto) * 1.2 / 100);
+    height: calc(var(--alto) * 1.2 / 100);
+    border-radius: 50%;
+  }
+
+  .testimonial-avatar-container {
+    width: 100%;
+    gap: calc(var(--alto) * 0.16 / 100);
+    margin-top: calc(var(--alto) * 0.1 / 100);
+  }
+
+  /* Contenedor de información */
+  .testimonial-info {
+    width: 90%;
+    font-size: calc(var(--alto) * 0.28 / 100);
+    line-height: 1.2;
+    height: auto;
+  }
+
+  .testimonial-info h3 {
+    margin: 0;
+    font-size: calc(var(--alto) * 0.13 / 100);
+    letter-spacing: 0.5px;
+  }
+
+  /* Tarjeta del testimonio */
+  .testimonial-card {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(var(--alto) * 4 / 100);
+    border-radius: 2.5rem;
+  }
+
+  /* Contenedor principal */
+  .testimonials-wrapper {
+    width: 100%;
+    position: absolute;
+    top: calc(var(--alto) * 44.44 / 100);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .testimonials-section::after {
+    display: none;
+  }
+
+  .testimonials-carousel {
+    width: 80%;
+  }
+
+  .testimonials-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  /* Contenido del testimonio */
+  .testimonial-content {
+    width: 90%;
+    height: calc(var(--alto) * 2.2 / 100);
+    display: flex;
+    align-self: center;
+    margin-top: calc(var(--alto) * 0.13 / 100);
+  }
+
+  /*
+  .testimonial-content::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15%; /* o usa: calc(var(--alto) * 0.3 / 100) 
+    background: linear-gradient(to bottom, transparent, #a99c93); /* color fondo tarjeta 
+    pointer-events: none;
+    z-index: 1;
+
+    border-radius: 2.5rem;
+  }*/
+  
+  .quote {
+    font-size: calc(var(--alto) * 0.12 / 100);
+    line-height: calc(var(--alto) * 0.15 / 100);
+    letter-spacing: 0.1px;
+    margin: 0;
+    margin-right: 5%;
+    word-break: break-word;
+  }
+}
+
+</style>
+
+<!-- ===================== 3. JAVASCRIPT  =============================== -->
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    let current = 0;
+    const cards = document.querySelectorAll(".testimonial-card");
+    const bullets = document.querySelectorAll(".indicator");
+    const btnLeft = document.querySelector(".arrow-left");
+    const btnRight = document.querySelector(".arrow-right");
+    const INTERVAL_MS = 2000;
+    let timer: ReturnType<typeof setInterval> | undefined;
+
+    // Mostrar tarjeta por índice
+    const showSlide = (idx: number) => {
+      if (!cards[idx]) return;
+      cards.forEach((c, i) => {
+        (c as HTMLElement).style.display = i === idx ? "flex" : "none";
+      });
+      bullets.forEach((b, i) => (b as HTMLElement).classList.toggle("active", i === idx));
+      current = idx;
+    };
+
+    const next = () => showSlide((current + 1) % cards.length);
+    const prev = () => showSlide((current - 1 + cards.length) % cards.length);
+
+    const start = () => {
+      stop();
+      timer = setInterval(next, INTERVAL_MS);
+    };
+    const stop = () => {
+      if (timer) clearInterval(timer);
+    };
+
+    showSlide(current);
+    start();
+
+    cards.forEach((el) => {
+      el.addEventListener("mouseenter", stop);
+      el.addEventListener("mouseleave", start);
+    });
+
+    bullets.forEach((btn, i) =>
+      btn.addEventListener("click", () => showSlide(i))
+    );
+
+    btnLeft?.addEventListener("click", () => {
+      stop();
+      prev();
+      start();
+    });
+
+    btnRight?.addEventListener("click", () => {
+      stop();
+      next();
+      start();
+    });
+
+    // 🟡 Soporte para deslizar con el dedo (touch)
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const swipeThreshold = 50; // Mínima distancia para considerar swipe
+
+    const carousel = document.querySelector(".testimonials-carousel");
+
+    if (carousel) {
+      carousel.addEventListener("touchstart", (e) => {
+        const touchEvent = e as TouchEvent;
+        touchStartX = touchEvent.changedTouches[0].screenX;
+      });
+
+      carousel.addEventListener("touchend", (e) => {
+        const touchEvent = e as TouchEvent;
+        touchEndX = touchEvent.changedTouches[0].screenX;
+        handleSwipe();
+      });
+    }
+
+    const handleSwipe = () => {
+      const distance = touchEndX - touchStartX;
+
+      if (Math.abs(distance) > swipeThreshold) {
+        stop();
+        if (distance < 0) {
+          // Swipe hacia la izquierda ⇒ siguiente
+          next();
+        } else {
+          // Swipe hacia la derecha ⇒ anterior
+          prev();
+        }
+        start();
+      }
+    };
+  });
+</script>
+

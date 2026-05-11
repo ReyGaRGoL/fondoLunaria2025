@@ -1,0 +1,222 @@
+<section class="fondo-en-movimiento">
+  <div class="fondo-texto">
+    <div>
+      <h2>Fondo<br>en Movimiento</h2>
+    </div>
+
+    <div>
+      <p lang="es">El musgo avanza con pasos silenciosos y florece en <br>
+        otros espacios, expandiéndose y alcanzando terrenos <br>
+        inimaginados a través de más iniciativas colectivas, <br>
+        estas encaminadas en acciones de exigibilidad, el fortalecimiento 
+        organizacional, acciones de movilización <br>
+        e incidencia, trabajo en redes, campañas y participación <br>
+        de encuentros.
+      </p>
+
+      <div class="fondo-stats">
+        <div class="alinearVertical">
+
+          
+          
+          <div class="stat">
+            <h3>293</h3>
+            <div class="separator"></div>
+            <div class="stat-description">
+              <p>Apoyos</p>
+            </div>
+          </div>
+          <div class="stat2">
+            <h3>24</h3>
+            <div class="separator"></div>
+            <div class="stat-description">
+              <p>Departamentos</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+
+.fondo-en-movimiento {
+  display: flex;
+  position: absolute;
+  left: 30%;
+  width: 56%;
+  z-index: 1;
+  top: calc(var(--alto) * 51.58 / 100);
+  flex-direction: row;
+  justify-content: center;
+}
+
+.fondo-texto {
+  display: flex;
+  flex-direction: colum;
+  align-items: flex-start;
+  gap: 3vw;
+  width: 100%;
+  margin-bottom: calc(var(--alto) * 0.23 / 100);
+}
+
+.fondo-texto h2 {
+  font-size: calc(var(--alto) * 0.29 / 100);
+  font-weight: bold;
+  color: #eeefcc;
+  margin-bottom: 0;
+  flex-basis: 30%;
+  flex-shrink: 0;
+}
+
+.fondo-texto p {
+  hyphens: auto;
+  font-size: calc(var(--alto) * 0.19 / 100);
+  line-height: calc(var(--alto) * 0.27 / 100);
+  color: #eeefcc;
+  margin-top: calc(var(--alto) * 0.34 / 100);
+  margin-left: calc(var(--alto) * 0.19 / 100);
+  flex-grow: 1;
+  text-align: left;
+}
+
+.fondo-stats {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--alto) * 0.12 / 100);
+  align-self: flex-start;
+}
+
+.stat {
+  width: 80%;
+  top: calc(var(--alto) * 0.35 / 100);
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1vw;
+  position: relative;
+  right: 6.5%;
+}
+
+.stat2 {
+  width: 75.5%;
+  margin-top: calc(var(--alto) * 0.41 / 100);
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1vw;
+  position: relative;
+  right: 6.5%;
+}
+
+.stat h3,
+.stat2 h3 {
+  font-size: calc(var(--alto) * 0.35 / 100);
+  font-weight: bold;
+  color: #eeefcc;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.alinearVertical p {
+  font-size: calc(var(--alto) * 0.23 / 100);
+  color: #eeefcc;
+  margin: 0;
+}
+
+.separator {
+  width: 0.5vw;
+  height: calc(var(--alto) * 0.35 / 100);
+  background-color: #f7a51e;
+  flex-shrink: 0;
+}
+
+.alinearVertical {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: end;
+}
+
+.stat-description {
+  height: calc(var(--alto) * 0.35 / 100);
+  width: 60%;
+  background-color: rgba(163, 194, 147, 0.7);
+  border-radius: calc(var(--alto) * 0.03 / 100);
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.stat-description p {
+  margin-left: 1vw;
+  margin-top: calc(var(--alto) * 0.05 / 100);
+}
+
+@media (max-width: 431px) {
+  /* Tus estilos aquí */
+
+
+  .fondo-en-movimiento {
+  left: 23%;
+  width: 60%;
+  top: calc(var(--alto) * 50.50 / 100);
+}
+  .fondo-texto {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0;
+}
+
+  .fondo-texto h2 {
+  font-size: calc(var(--alto) * 0.23 / 100);
+}
+
+.fondo-texto p {
+  hyphens: auto;
+  font-size: calc(var(--alto) * 0.10 / 100);
+  line-height: calc(var(--alto) * 0.12 / 100);
+  margin: 0;
+  margin-top: calc(var(--alto) * 0.1 / 100);
+}
+.fondo-texto p br{
+  display: none;
+}
+
+.stat {
+  width: 100%;
+  top: calc(var(--alto) * 0.35 / 100);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1vw;
+}
+.stat-description p{
+  font-size: calc(var(--alto) * 0.1 / 100);
+  margin-left: 3vw;
+}
+
+.stat2 {
+  width: 87.5%;
+  margin-top: calc(var(--alto) * 0.41 / 100);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1vw;
+}
+
+.separator {
+  width: 1.5vw;
+  height: calc(var(--alto) * 0.35 / 100);
+  background-color: #f7a51e;
+  flex-shrink: 0;
+  border-radius: 1rem;
+}
+
+
+}
+
+</style>

@@ -1,0 +1,263 @@
+---
+/**
+ * @file ApoyamosSection.astro
+ * @description
+ * Este componente representa una sección destacada del informe 2024 donde se muestran
+ * estadísticas animadas sobre el apoyo brindado por Lunaria a organizaciones, iniciativas y departamentos.
+ *
+ * ## Estructura de clases
+ * - `.support-section`: Sección principal con posicionamiento absoluto.
+ * - `.support-container`: Contenedor interno para alinear el contenido.
+ * - `.support-title`: Título principal ("Apoyamos").
+ * - `.support-stats`: Contenedor de estadísticas (números y etiquetas).
+ * - `.support-item`: Cada elemento estadístico.
+ * - `.support-number`: Número animado.
+ * - `.support-label`: Etiqueta descriptiva del número.
+ * - `.support-divider`: Separador visual entre ítems (vertical u horizontal según ancho).
+ *
+ * ## Funcionalidad
+ * - Se utiliza `IntersectionObserver` para detectar cuándo la sección entra al viewport.
+ * - Los números se animan dinámicamente desde 0 hasta el valor definido por `data-target`.
+ *
+ * ## Estilos
+ * - Escalado responsivo con `--alto`.
+ * - Media queries específicas para móviles (`max-width: 431px`).
+ * - Colores y fuentes personalizados.
+ *
+ * @author
+ * Equipo de desarrollo
+ * @version 2025
+ */
+---
+
+<section class="support-section">
+  <div class="support-container">
+    <p class="stats-intro">El crecimiento fue constante,<br>como el pulso del mar.</p>
+    <p class="support-title">Apoyamos:</p>
+    <div class="support-stats">
+      <div class="support-item">
+        <span class="support-number" data-target="374">0</span>
+        <span class="support-label">Organizaciones</span>
+      </div>
+      <div class="support-item">
+        <span class="support-number" data-target="557">0</span>
+        <span class="support-label">Iniciativas</span>
+      </div>
+      <div class="support-item">
+        <span class="support-number" data-target="29">0</span>
+        <span class="support-label">Departamentos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ============================================
+   Contenedor general de la sección
+============================================ */
+.support-section {
+  display: flex;
+  position: absolute;
+  width: 40%;
+  top: calc(var(--alto) * 7.3 / 100);
+  left: 55%;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Contenedor interno */
+.support-container {
+  width: 100%;
+}
+
+/* Introducción a las estadísticas */
+.stats-intro {
+  font-family: "Lato", sans-serif;
+  font-size: calc(var(--alto) * 0.12 / 100);
+  color: white; 
+  margin: 0;
+  line-height: 1.3;
+  margin-bottom: calc(var(--alto) * 0.2 / 100); 
+}
+
+/* Título principal */
+.support-title {
+  font-size: calc(var(--alto) * 0.12 / 100);
+  font-weight: bold;
+  color: #eeefcc;
+  color: white; 
+  margin-bottom: calc(var(--alto) * 0.2 / 100); 
+}
+
+/* Contenedor de las estadísticas */
+.support-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Cada ítem estadístico */
+.support-item {
+  background-color: #dca3ce; 
+  border-radius: 12px; 
+  text-align: center;
+  width: 31%; 
+  padding: 1.7vh 0;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.2); 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Número animado */
+.support-number {
+  font-size: calc(var(--alto) * 0.25 / 100); 
+  font-weight: bold;
+  font-family: "Lato", sans-serif;
+  color: #1b2985; 
+  line-height: 1;
+  margin: 0%;
+}
+
+/* Etiqueta debajo del número */
+.support-label {
+  font-size: calc(var(--alto) * 0.10 / 100); 
+  font-family: "Lato", sans-serif;
+  color: #1b2985; 
+  line-height: 1;
+  margin: 0;
+}
+
+
+/* ============================================
+   Estilos responsivos para móviles
+============================================ */
+
+/** 
+@media (max-width: 431px) {
+  
+  .support-section {
+    top: calc(var(--alto) * 6.4 / 100);
+    left: 0;
+  }
+
+  .support-container {
+    width: 100%;
+  }
+
+  .support-title {
+    margin-left: 0;
+    text-align: center;
+    margin-bottom: calc(var(--alto) * -0.3 / 100);
+  }
+
+  .support-stats {
+    flex-direction: column;
+    margin-left: 0;
+    justify-content: space-between;
+    align-items: stretch;
+    height: 100%;
+    gap: 0;
+  }
+
+  .support-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 0;
+    gap: 0;
+    padding: calc(var(--alto) * 0.15 / 100) 0;
+    height: auto;
+  }
+
+  .support-divider {
+    width: 50%;
+    height: auto;
+    border-bottom: calc(var(--alto) * 0.07 / 100) solid #eeefcc;
+    border-top: calc(var(--alto) * 0.01 / 100) solid #eeefcc;
+    margin: auto;
+  }
+
+  .support-number {
+    font-size: calc(var(--alto) * 0.35 / 100);
+    font-weight: bold;
+    font-family: "Lato", sans-serif;
+    color: #1b2985; 
+    display: block
+  }
+
+  .support-label {
+    margin-top: 0;
+    font-size: calc(var(--alto) * 0.16 / 100);
+    max-width: 40%; 
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+*/
+</style>
+
+<script>
+  /**
+   * @function animateNumbers
+   * Anima cada número desde 0 hasta su valor final usando `requestAnimationFrame`.
+   */
+  /**
+   * @param {IntersectionObserverEntry[]} entries
+   * @param {IntersectionObserver} observer
+   */
+  function animateNumbers(
+    entries: IntersectionObserverEntry[],
+    observer: IntersectionObserver
+  ) {
+    entries.forEach((entry: IntersectionObserverEntry) => {
+      if (entry.isIntersecting) {
+        const counters = (entry.target as HTMLElement).querySelectorAll('.support-number');
+        counters.forEach((counter: Element) => {
+          const target = +(counter.getAttribute('data-target') ?? '0');
+          const increment = target / 250;
+          let current = 0;
+
+          const updateCounter = () => {
+            current += increment;
+            if (current < target) {
+              counter.textContent = Math.ceil(current).toString();
+              requestAnimationFrame(updateCounter);
+            } else {
+              counter.textContent = target.toString();
+            }
+          };
+
+          updateCounter();
+        });
+
+        observer.unobserve(entry.target);
+      }
+    });
+  }
+
+  /**
+   * @description Inicializa IntersectionObserver cuando la página está cargada.
+   */
+  document.addEventListener('DOMContentLoaded', () => {
+    const options = {
+      root: null,
+      threshold: 0.5,
+    };
+
+    const observer = new IntersectionObserver(animateNumbers, options);
+    const section = document.querySelector('.support-section');
+    if (section) {
+      observer.observe(section);
+    }
+  });
+</script>

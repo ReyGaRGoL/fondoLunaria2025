@@ -1,0 +1,201 @@
+---
+/**
+ * @file ReportIntro.astro
+ * @description
+ * Componente que representa la introducción del informe de gestión 2024 de Lunaria.
+ * Muestra un título principal con palabra clave destacada, un subtítulo y un texto
+ * introductorio poético que invita a explorar el informe.
+ *
+ * ## Estructura de clases (específicas para este componente)
+ * - `.report-intro-container`: Contenedor general de la sección
+ * - `.report-intro-header`: Agrupa los títulos
+ * - `.report-intro-title`: Título principal con formato especial
+ * - `.report-intro-highlight`: Palabra destacada (color especial)
+ * - `.report-intro-subtitle`: Subtítulo con año
+ * - `.report-intro-body`: Contenedor del texto
+ * - `.report-intro-text`: Texto explicativo principal
+ *
+ * ## Estilos
+ * - Se usan variables CSS como `--alto` y `--ancho` para asegurar responsividad.
+ * - Clases específicas previenen choques con estilos globales.
+ * - Fuentes personalizadas: Pogonia, Lato, PogoniaBold.
+ * - Adaptación para móviles con `@media`.
+ *
+ * @author
+ * Equipo de desarrollo
+ * @version 2025
+ */
+---
+
+<div class="report-intro-container">
+
+  
+    <img class="scene-img estrella1"  src="assets/environment/estrella.webp"  alt="Estrella 1"  />
+
+
+  <!-- Encabezado del informe -->
+  <div class="report-intro-header">
+    <span class="report-intro-title">
+      Orillas <br /> </span>
+    <span class="report-intro-highlight">que</span>
+    <span class="report-intro-title"> Abrazan.</span><br />
+    <span class="report-intro-title">Mareas</span> <br />
+    <span class="report-intro-highlight">que</span>
+    <span class="report-intro-title"> crecen.</span>
+    
+  <h2 class="report-intro-subtitle">Informe de gestión 2025</h2>
+  </div>
+
+  <!-- Texto poético que introduce el informe -->
+  <div class="report-intro-body">
+    <span class="report-intro-text">
+    Desde la orilla del mar observamos la inmensidad<br />
+    que el horizonte nos regala y nos invita a alcanzar.<br /><br />
+    Ampliamos la mirada y nos dejamos guiar por la<br />
+    diversidad, el compromiso y la esperanza de cada<br />
+    persona que acompañó esta travesía. Aun frente<br />
+    a vientos cambiantes y adversos, 2025 fue un año<br />
+    en el que no perdimos el rumbo y en el que cada<br />
+    iniciativa se convirtió en un faro que iluminó caminos. <br /><br />
+    Con la brújula apuntando a nuestro Sur y el<br />
+    horizonte claro, supimos orientar esfuerzos para<br />
+    apañarnos en un espacio pensado para todas,<br />
+    todos y todes.<br /><br />
+    Seguimos avanzando con la certeza que cada<br />
+    acción deja una huella ﬁrme, y por eso extendemos<br />
+    la invitación a continuar este viaje, a reencontrarse<br />
+    con un mar que nunca deja de sorprendernos.
+    </span>
+  </div>
+</div>
+
+<style>
+
+  
+/* estrellas */
+.estrella1   { position: absolute;top:calc(3.25*var(--alto)/100); left:46vw; width:7vw; z-index: 10;}
+
+
+/* ============================================
+   Contenedor principal
+============================================ */
+.report-intro-container {
+  width: var(--ancho);
+  height: calc(var(--alto) * 14.47 / 100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* ============================================
+   Encabezado: Título principal y subtítulo
+============================================ */
+.report-intro-header {
+  position: absolute;
+  top: calc(var(--alto) * 1.14 / 100);
+  left: 49%;
+  width: 50%;
+  font-family: 'Pogonia', sans-serif;
+  line-height: 1.5;
+}
+
+.report-intro-title {
+  width: 45%;
+  font-size: calc(var(--alto) * 0.50 / 100);
+  color:  #2b1b95;
+  line-height: 0.95;
+  padding-left: 20px;
+}
+
+.report-intro-highlight {
+  font-family: "Lato-Italic", sans-serif;;
+  font-size: calc(var(--alto) * 0.40 / 100) ;
+  font-style: italic;
+  margin-right: 10px;
+  font-weight: 100;
+  color: #2b1b95;
+  padding-left: 20px;
+}
+
+.report-intro-subtitle {
+  text-align: center;
+  text-transform: uppercase;
+  width: 80%;
+  font-family: 'Lato-Italic', sans-serif;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 5px;
+  font-size: calc(var(--alto) * 0.20 / 100);
+  color: #1b2985;
+  background-color: #ff92d5;
+  border-radius: 8px;
+  margin-top: calc(var(--alto) * 0.20 / 100);
+  padding: 2px;
+}
+
+/* ============================================
+   Texto introductorio
+============================================ */
+.report-intro-body {
+  position: absolute;
+  top: 50%;
+  left: 19%;
+  overflow: visible;
+  width: auto;
+}
+
+.report-intro-text {
+  font-size: calc(var(--alto) * 0.12 / 100);
+  font-family: 'Lato', sans-serif;
+  color: #1b2985;
+  display: flex;
+  line-height: 1.3;
+}
+
+/* ============================================
+   Estilos responsivos para móviles
+============================================ */
+
+/** 
+@media (max-width: 431px) {
+  .report-intro-container {
+    height: calc(var(--alto) * 6.17 / 100);
+  }
+
+  .report-intro-header {
+    top: calc(var(--alto) * 1.48 / 100);
+    left: 11%;
+    width: 78%;
+  }
+
+  .report-intro-title {
+    font-size: calc(var(--alto) * 0.17 / 100);
+    line-height: 1.15;
+  }
+
+  .report-intro-highlight {
+    font-size: calc(var(--alto) * 0.20 / 100);
+  }
+
+  .report-intro-subtitle {
+    font-size: calc(var(--alto) * 0.12 / 100);
+    margin-top: calc(var(--alto) * 0.1 / 100);
+  }
+
+  .report-intro-body {
+    top: calc(var(--alto) * 3.27 / 100);
+    left: 10%;
+    width: 80%;
+  }
+
+  .report-intro-text {
+    font-size: calc(var(--alto) * 0.085 / 100);
+    line-height: 1.35;
+  }
+}
+  */
+</style>

@@ -1,0 +1,57 @@
+---
+// No necesitas lógica JS para este componente simple
+---
+<div class="creditos-container">
+  <span class="creditos-texto">
+    Diseño e ilustración: Aquelarre <br>
+    laboratorio de diseño feminista
+  </span>
+   <span class="creditos-aquelarre">
+        @aquelarreilustración
+   </span>
+</div>
+
+<style>
+.creditos-container {
+  width: 25%;
+  display: flex;
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--alto) * 98.4 / 100);
+  left: 74.7%;
+  flex-direction: column;
+  justify-content: center;
+  font-size:calc(var(--alto) * 0.12 / 100);
+}
+
+.creditos-texto {
+  color: #eeefcc;
+  font-weight: 200;
+  font-family: 'Lato-Light', sans-serif;
+  letter-spacing: 1px;
+  display: inline-block;
+}
+.creditos-aquelarre{
+  color: #eeefcc;
+  font-family: 'Lato-Light', sans-serif;
+  font-weight: 200;
+  font-size:calc(var(--alto) * 0.11 / 100);
+  letter-spacing: 1px;
+  display: inline-block;
+}
+@media (max-width: 431px) {
+  .creditos-container {
+    width: 97%;
+    left: 3%;
+    top: calc(var(--alto) * 99.3 / 100);
+    font-size: calc(var(--alto) * 0.1 / 100);
+   
+  }
+
+  .creditos-texto, .creditos-aquelarre {
+    font-size: calc(var(--alto) * 0.11 / 100);
+  }
+}
+
+
+</style>

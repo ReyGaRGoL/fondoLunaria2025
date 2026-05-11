@@ -1,0 +1,586 @@
+---
+/*
+  Lista de episodios del pódcast.
+  Cada objeto representa un episodio con un ID único y un título.
+*/
+
+const episodios = [
+  { id: "item1", titulo: "Antirracismo y Maricadas" },
+  { id: "item2", titulo: "Feminismo en disputa" },
+  { id: "item3", titulo: "Sembramos arte para la paz" },
+  {
+    id: "item4",
+    titulo: `Todas las mujeres, todas las violencias, todas las luchas`
+  }
+];
+---
+
+<!-- CONTENEDOR PRINCIPAL DEL PÓDCAST -->
+<div class="container">
+  <!-- COLUMNA IZQUIERDA: Introducción e íconos -->
+  <div class="seccion1">
+    <!-- Título del pódcast -->
+    <h1>Sacando 
+      los trapos</h1>
+
+    <!-- Descripción introductoria -->
+    <span class="intro-text">
+      El agua permitió expandirnos más y llegar a nuevos horizontes. Incursionamos en el <br>
+      mundo sonoro con Sacando los trapos, un podcast que busca motivar conversaciones <br>
+      en temas relacionados con el trabajo y las apuestas políticas que promueve y apoya <br>
+      Fondo Lunaria.
+    </span>
+
+    <!-- Íconos de plataformas -->
+    <div class="links">
+      <!-- Ícono de YouTube -->
+      <div class="circulo1"><div class="circulo2"><i class="fab fa-youtube"></i></div></div>
+      <!-- Ícono de Spotify -->
+      <div class="circulo1"><div class="circulo2"><i class="fab fa-spotify"></i></div></div>
+    </div>
+  </div>
+
+  <!-- COLUMNA DERECHA: Episodios -->
+  <div class="seccion2">
+    <!-- Texto introductorio -->
+    <span class="episodios-intro">En el 2024 se emitieron cuatro capítulos:</span>
+
+    <!-- Lista de episodios -->
+    <ul>
+      {episodios.map(({ id, titulo }, index) => (
+        <li id={id}>
+          <!-- Círculo de reproducción -->
+          <div class="circle">
+            <div class="circle-inner">
+              <svg class="icon-play" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                <polygon points="8,5 19,12 8,19" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Etiqueta con el nombre del episodio -->
+          <div class="label">
+            <span set:html={titulo}></span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<!-- SCRIPT DE INTERACTIVIDAD -->
+<script type="module" is:inline>
+
+  
+
+  function moverBoton(segunPantalla) {
+    const boton = document.querySelector(".links");
+    const contenedor1 = document.querySelector(".seccion1");
+    const contenedor2 = document.querySelector(".seccion2");
+
+    if (segunPantalla.matches) {
+      contenedor2.appendChild(boton); // Lo mueve a contenedor2
+    } else {
+      contenedor1.appendChild(boton); // Lo devuelve a contenedor1
+    }
+  }
+
+  const mediaQuery = window.matchMedia("(max-width: 431px)");
+  moverBoton(mediaQuery); // Ejecutar al cargar
+  mediaQuery.addListener(moverBoton); // Escuchar cambios
+
+
+
+
+  
+  // URLs embebidas de Spotify para cada episodio
+  const SPOTIFY_EMBEDS = [
+    "https://open.spotify.com/embed/episode/35rzcNOuVqfmoCLpgD6vfM?si=0b1f2c8d3e4a4b5c",
+    "https://open.spotify.com/embed/episode/5VWam3ITamLtLyDpNn8ieQ?si=1c2d3e4f5a6b7c8d",
+    "https://open.spotify.com/embed/episode/3jH0LvJvOMEkJsP02kGfE4?si=2d3e4f5a6b7c8d9e",
+    "https://open.spotify.com/embed/episode/7lXbq8FQppgneoRGHfLwRS?si=3e4f5a6b7c8d9e0f"
+  ];
+
+  // Referencias a los elementos de cada episodio
+  const items = [1, 2, 3, 4].map(i => {
+    const item = document.getElementById(`item${i}`);
+    return {
+      item,
+      label: item.querySelector(".label"),
+      circle: item.querySelector(".circle"),
+      originalText: item.querySelector(".label").innerHTML,
+      url: SPOTIFY_EMBEDS[i - 1]
+    };
+  });
+
+  let selectedIndex = null;
+
+  // Restaurar todos los episodios al estado inicial
+  const resetAll = () => {
+    items.forEach(entry => {
+      entry.label.innerHTML = entry.originalText;
+      entry.label.classList.remove("active");
+      entry.circle.classList.remove("active");
+      entry.label.style.marginLeft="0%";
+      entry.circle.style.display = "flex"; // Mostrar el círculo de play
+    });
+  };
+
+  // Evento click para cada episodio
+  items.forEach((entry, idx) => {
+    entry.item.addEventListener("click", () => {
+      resetAll();
+      selectedIndex = idx;
+
+      entry.label.classList.add("active");
+      entry.label.style.marginLeft="10%";
+      entry.circle.classList.add("active");
+      entry.circle.style.display = "none"; // Ocultar el círculo de play
+
+      // Crear el reproductor de Spotify
+      const iframe = document.createElement("iframe");
+
+      iframe.src = entry.url;
+      iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+      iframe.width = "100%";
+      iframe.height = "80";
+      iframe.frameBorder = "0";
+
+      // Botón para cerrar el reproductor
+      const close = document.createElement("button");
+      close.innerHTML = "✕";
+      close.style.cssText = `
+        position: absolute;
+        top: 2px;
+        right: 30px;
+        background: none;
+        color: white;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        z-index: 10;
+      `;
+
+      close.addEventListener("click", (e) => {
+        e.stopPropagation();
+        resetAll();
+        selectedIndex = null;
+      });
+
+      entry.label.innerHTML = "";
+      entry.label.style.height = "auto";
+      entry.label.appendChild(iframe);
+      entry.label.appendChild(close);
+
+      
+
+      
+    });
+  });
+
+  // URLs para los íconos superiores
+  const SPOTIFY_URL = "https://open.spotify.com/show/50BrOYberrZKmn6DN1Qa3J?nd=1&dlsi=5d148d83d7554ab9";
+  const YOUTUBE_URL = "https://youtube.com/playlist?list=PLkwIXeK8TV-_9SpFK23AjTxA_U4USV6cS&si=SeGrPJoOtXLnWCV6";
+
+  // Referencias a los íconos de Spotify y YouTube
+  const spotifyIcon = document.querySelector(".fab.fa-spotify")?.closest(".circulo1");
+  const youtubeIcon = document.querySelector(".fab.fa-youtube")?.closest(".circulo1");
+
+  // Hover y click para Spotify
+  if (spotifyIcon) {
+    spotifyIcon.addEventListener("mouseover", () => spotifyIcon.classList.add("active"));
+    spotifyIcon.addEventListener("mouseout", () => spotifyIcon.classList.remove("active"));
+    spotifyIcon.addEventListener("click", () => {
+      window.open(SPOTIFY_URL, "_blank");
+    });
+  }
+
+  // Hover y click para YouTube
+  if (youtubeIcon) {
+    youtubeIcon.addEventListener("mouseover", () => youtubeIcon.classList.add("active"));
+    youtubeIcon.addEventListener("mouseout", () => youtubeIcon.classList.remove("active"));
+    youtubeIcon.addEventListener("click", () => {
+      window.open(YOUTUBE_URL, "_blank");
+    });
+  }
+</script>
+
+<style>
+/* === CONTENEDOR PRINCIPAL DE LA SECCIÓN === */
+.container {
+  position: absolute;
+  top: calc(var(--alto) * 76.2 / 100);
+  left: 17%;
+  width: 74%;
+  height: calc(var(--alto) * 5.21 / 100);
+  display: flex;
+  gap: 6%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* === TÍTULO DEL PODCAST === */
+.container h1 {
+  font-size: calc(var(--alto) * 0.29 / 100);
+  color: antiquewhite;
+}
+
+/* === SECCIÓN IZQUIERDA: Introducción + Íconos === */
+.seccion1 {
+  display: flex;
+  flex-direction: column;
+  width: 43%;
+  height: calc(var(--alto) * 4.92 / 100);
+  margin-top: calc(var(--alto) * 0.29 / 100);
+}
+
+.intro-text {
+  font-size: 1.6vw;
+  color: antiquewhite;¿
+}
+
+/* === ÍCONOS DE PLATAFORMAS: Spotify y YouTube === */
+.links {
+  display: flex;
+  gap: calc(var(--alto) * 0.12 / 100);
+  margin-top: calc(var(--alto) * 0.23 / 100);
+  margin-left: calc(var(--alto) * 0.10 / 100);
+}
+
+.circulo1, .circulo2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.circulo1 {
+  background-color: #f1b728;
+  width: calc(var(--alto) * 0.80 / 100);
+  height: calc(var(--alto) * 0.80 / 100);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.circulo2 {
+  background-color: #0e3d37;
+  width: calc(var(--alto) * 0.64 / 100);
+  height: calc(var(--alto) * 0.64 / 100);
+}
+
+.circulo1:hover,
+.circulo1.active {
+  box-shadow: 0 0 10px 4px #f1b728;
+  transform: scale(1.05);
+}
+
+.circulo2:hover,
+.circulo2.active {
+  background-color: #1e3c39;
+}
+
+i {
+  color: #f1b728;
+  font-size: calc(var(--alto) * 0.35 / 100);
+  pointer-events: none; /* evita que el hover se interrumpa */
+}
+
+/* === SECCIÓN DERECHA: Lista de episodios === */
+.seccion2 {
+  display: flex;
+  flex-direction: column;
+  width: 47%;
+  height: calc(var(--alto) * 4.16 / 100);
+  margin-top: calc(var(--alto) * 1.04 / 100);
+}
+
+.episodios-intro {
+  color: #faebd7;
+  font-size: calc(var(--alto) * 0.18 / 100);
+  margin-bottom: 0.4em;
+  display: inline-block;
+}
+
+/* === LISTADO DE EPISODIOS === */
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--alto) * 0.12 / 100);
+  padding: 1vw;
+}
+
+li {
+  display: flex;
+  flex-direction: row;
+}
+
+/* === BOTÓN DE PLAY (CÍRCULO EXTERNO) === */
+.circle {
+  width: calc(var(--alto) * 0.69 / 100);
+  height: calc(var(--alto) * 0.69 / 100);
+  background-color: #1e3c39;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.circle:hover,
+.circle.active {
+  box-shadow: 0 0 10px 4px #d97886;
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+/* === BORDE INTERNO DEL CÍRCULO === */
+.circle-inner {
+  width: calc(var(--alto) * 0.48 / 100);
+  height: calc(var(--alto) * 0.48 / 100);
+  border: calc(var(--alto) * 0.04 / 100) solid #d97886;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === ÍCONO SVG DEL PLAY === */
+.icon-play {
+  width: calc(var(--alto) * 0.30 / 100);
+  height: auto;
+  display: block;
+  stroke: #d97886;
+  stroke-width: 2;
+  fill: none;
+  stroke-linejoin: round;
+  border-radius: 50%;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+.circle:hover .icon-play,
+.circle.active .icon-play,
+.icon-play:hover {
+  stroke: #faebd7;
+  stroke-width: 2;
+}
+
+/* === TARJETA DE TEXTO DE CADA EPISODIO === */
+.label {
+  background-color: #1e3c39;
+  color: white;
+  position: relative;
+  top: calc(var(--alto) * 0.02 / 100);
+  left: -3vw;
+  width: calc(var(--alto) * 3.6 / 100);
+  height: calc(var(--alto) * 0.65 / 100);
+  border-radius: calc(var(--alto) * 0.2 / 100);
+  font-size: calc(var(--alto) * 0.15 / 100);
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  overflow: hidden;
+  white-space: normal;
+  word-wrap: break-word;
+  z-index: 1;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.label span {
+  display: block;
+  padding: 0 1vw 0 4vw;
+  position: relative;
+}
+
+.label:hover,
+.label.active {
+  background-color: #d97886;
+}
+
+/* === INTERACCIÓN CÍRCULO/LABEL GENERAL === */
+.circle.active .icon-play {
+  stroke: white;
+  stroke-width: 2;
+}
+
+.circulo1.active,
+.circulo1:hover,
+.circle:hover {
+  outline-offset: 2px;
+  cursor: pointer;
+}
+
+
+@media (max-width: 431px) {
+
+
+.container {
+  top: calc(var(--alto) * 74.9 / 100);
+  left: 7.5%;
+  width: 85%;
+  height: calc(var(--alto) * 5.71 / 100);
+  flex-direction: column;
+  gap: 0;
+}
+
+
+.container h1 {
+  width: 60%;
+  font-size: calc(var(--alto) * 0.29 / 100);
+  order:0;
+}
+
+
+.seccion1 {
+  width: 100%;
+  height: calc(var(--alto) * 2.9 / 100);
+  margin-top: calc(var(--alto) * 0.29 / 100);
+  margin-bottom: calc(var(--alto) * -0.04 / 100);
+}
+
+.intro-text {
+  hyphens: auto;
+  font-size: calc(var(--alto) * 0.106 / 100);
+  order:1;
+}
+
+.intro-text br{
+  display: none;
+}
+
+
+/* === SECCIÓN DERECHA: Lista de episodios === */
+.seccion2 {
+  width: 100%;
+  height: calc(var(--alto) * 4.16 / 100);
+  margin-top: calc(var(--alto) * 0.04 / 100);
+  margin-top: calc(var(--alto) * -0.2 / 100);
+  order:2;
+}
+
+.episodios-intro {
+  font-size: calc(var(--alto) * 0.106 / 100);
+}
+
+/* === LISTADO DE EPISODIOS === */
+ul {
+  gap: calc(var(--alto) * 0.12 / 100);
+}
+li{
+  justify-content: center;
+}
+
+
+/* === ÍCONOS DE PLATAFORMAS: Spotify y YouTube === */
+.links {
+  margin-top: calc(var(--alto) * 0 / 100);
+  margin-left: calc(var(--alto) * 0 / 100);
+  order:4;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* === BOTÓN DE PLAY (CÍRCULO EXTERNO) === */
+.circle {
+  width: calc(var(--alto) * 0.40 / 100);
+  height: calc(var(--alto) * 0.40 / 100);
+  border-radius: 50%;
+  z-index: 2;
+  margin-top: calc(var(--alto) * 0.02 / 100);
+}
+
+.circle:hover,
+.circle.active {
+  box-shadow: 0 0 10px 4px #d97886;
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+/* === BORDE INTERNO DEL CÍRCULO === */
+.circle-inner {
+  height: calc(var(--alto) * 0.35 / 100);
+  width:  calc(var(--alto) * 0.35 / 100);
+  border: calc(var(--alto) * 0.04 / 100) solid #d97886;
+  border-radius: 50%;
+  margin: 0;
+}
+
+/* === ÍCONO SVG DEL PLAY === */
+.icon-play {
+  width: calc(var(--alto) * 0.30 / 100);
+  height: auto;
+  display: block;
+  stroke: #d97886;
+  stroke-width: 2;
+  fill: none;
+  stroke-linejoin: round;
+  border-radius: 50%;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+.circle:hover .icon-play,
+.circle.active .icon-play,
+.icon-play:hover {
+  stroke: #faebd7;
+  stroke-width: 2;
+}
+
+
+
+/* === TARJETA DE TEXTO DE CADA EPISODIO === */
+.label {
+
+  top: calc(var(--alto) * 0.02 / 100);
+  width:100%;
+  height: calc(var(--alto) * 0.40 / 100);
+  border-radius: calc(var(--alto) * 0.1 / 100);
+  font-size: calc(var(--alto) * 0.15 / 100);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.label span {
+  padding: 0 1vw 0 4vw;
+  font-size: calc(var(--alto) * 0.106 / 100);
+}
+
+.label:hover,
+.label.active {
+  background-color: #d97886;
+  margin-left: 0% !important;
+  width: 95%;
+}
+
+
+.circulo1 {
+  width: calc(var(--alto) * 0.40 / 100);
+  height: calc(var(--alto) * 0.40 / 100);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.circulo2 {
+  background-color: #0e3d37;
+  width: calc(var(--alto) * 0.34 / 100);
+  height: calc(var(--alto) * 0.34 / 100);
+}
+
+.circulo1:hover,
+.circulo1.active {
+  box-shadow: 0 0 10px 4px #f1b728;
+  transform: scale(1.05);
+}
+
+.circulo2:hover,
+.circulo2.active {
+  background-color: #1e3c39;
+}
+
+i {
+  color: #f1b728;
+  font-size: calc(var(--alto) * 0.2 / 100);
+  pointer-events: none; /* evita que el hover se interrumpa */
+}
+
+}
+</style>
+

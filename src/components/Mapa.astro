@@ -1,0 +1,362 @@
+---
+/**
+ * Mapa.astro
+ * Componente de mapa interactivo de Colombia + panel de estadísticas
+ * — Coloca el archivo  mapa-colombia.svg  en:  src/assets/
+ */
+import svgMap from "../assets/mapa-colombia.svg?raw";
+---
+
+<!--   TOOLTIPS QUE SE SUPERPONEN AL MAPA  -->
+<div id="tooltipAmarillo" role="tooltip"></div>
+<div id="tooltipRosa"    role="tooltip"></div>
+<div id="tooltipName"    role="tooltip"></div>
+
+<!--   LAYOUT PRINCIPAL (mapa + panel lateral)  -->
+<section class="mapSection">
+  <!-- Mapa SVG incrustado -->
+  <div class="mapWrapper" set:html={svgMap}></div>
+
+  <!-- Panel de estadísticas -->
+  <aside class="statsPanel">
+    <h1>Programas</h1>
+
+    <!-- === BLOQUE 1 · LIBERTAD Y DEMOCRACIA ================================= -->
+    <article class="statItemLibertad" id="estadistica1">
+      <figure class="circleLibertad">
+        <img
+          src="assets/visualImages/env-mushroom-red.webp"
+          alt="Icono libertad"
+          class="spriteLibertad"
+        />
+      </figure>
+
+      <span class="statLabel" id="texto1">
+        Libertad y democracia <br />
+        78 propuestas
+      </span>
+
+      <div class="statTooltip">
+        Más información sobre las propuestas relacionadas con libertad y democracia.
+      </div>
+    </article>
+
+    <article class="statDetailLibertad" id="estadisticaContent1">
+      <div class="divider long"></div>
+      <div class="divider slantLeft"></div>
+      <div class="divider slantRight"></div>
+      <div class="divider vertical"></div>
+
+      <span class="detailText">
+        En el camino hay niebla que no permite visualizar con claridad el horizonte, por eso apoyamos
+        iniciativas que disipan y mejoran las condiciones del trayecto y fortalecen la democracia a
+        través de la promoción de la autonomía y el derecho al cuerpo; la defensa de los derechos de
+        las personas LBTIQ+; colectivas que impulsan estrategias que contrarrestan discursos y
+        narrativas fundamentalistas y que construyen espacios que abrazan a las familias en toda su
+        diversidad.
+      </span>
+    </article>
+
+    <!-- === BLOQUE 2 · AUTONOMÍA, DERECHOS Y SOSTENIBILIDAD =================== -->
+    <article class="statItemAutonomia" id="estadistica2">
+      <figure class="circleAutonomia">
+        <img
+          src="assets/visualImages/env-plant-leaves.webp"
+          alt="Icono autonomía"
+          class="spriteAutonomia"
+        />
+      </figure>
+
+      <span class="statLabel" id="texto2">
+        Autonomía, derechos <br />
+        y sostenibilidad <br />
+        78 propuestas
+      </span>
+    </article>
+
+    <article class="statDetailAutonomia" id="estadisticaContent2">
+      <div class="divider long"></div>
+      <div class="divider slantLeft"></div>
+      <div class="divider slantRight"></div>
+      <div class="divider vertical"></div>
+
+      <span class="detailText">
+        Reconocemos que nuestro ecosistema está constantemente amenazado por industrias y maquinaria
+        que busca extraer la riqueza de nuestro suelo y atentar contra la vida. Por eso encontramos
+        colectivas y organizaciones que defienden y preservan el territorio, fomentan una vida libre
+        de violencia y construyen estrategias para la paz; reafirmando su autonomía y sostenibilidad
+        colectiva aun en senderos inestables.
+      </span>
+    </article>
+  </aside>
+</section>
+
+<!-- ===== LÓGICA INTERACTIVA DEL MAPA ==== -->
+<script type="module" is:inline>
+  // Datos numéricos a mostrar en los tooltips por departamento
+  const statsByDept = [
+{ name: "Amazonas", tooltipAmarillo: 0, tooltipRosa: 0 },
+    { name: "Antioquia", tooltipAmarillo: 9, tooltipRosa: 5 },
+    { name: "Arauca", tooltipAmarillo: 1, tooltipRosa: 3 },
+    { name: "Atlántico", tooltipAmarillo: 3, tooltipRosa: 1 },
+    { name: "Bolívar", tooltipAmarillo: 7, tooltipRosa: 8 },
+    { name: "Boyacá", tooltipAmarillo: 3, tooltipRosa: 3 },
+    { name: "Caldas", tooltipAmarillo: 1, tooltipRosa: 1 },
+    { name: "Caquetá", tooltipAmarillo: 0, tooltipRosa: 0 },
+    { name: "Casanare", tooltipAmarillo: 1, tooltipRosa: 0 },
+    { name: "Cauca", tooltipAmarillo: 6, tooltipRosa: 3 },
+    { name: "Cesar", tooltipAmarillo: 0, tooltipRosa: 2 },
+    { name: "Chocó", tooltipAmarillo: 3, tooltipRosa: 6 },
+    { name: "Córdoba", tooltipAmarillo: 1, tooltipRosa: 2 },
+    { name: "Cundinamarca", tooltipAmarillo: 1, tooltipRosa: 0 },
+    { name: "Guainía", tooltipAmarillo: 0, tooltipRosa: 0 },
+    { name: "Guaviare", tooltipAmarillo: 0, tooltipRosa: 0 },
+    { name: "Huila", tooltipAmarillo: 1, tooltipRosa: 4 },
+    { name: "La Guajira", tooltipAmarillo: 0, tooltipRosa: 2 },
+    { name: "Magdalena", tooltipAmarillo: 0, tooltipRosa: 1 },
+    { name: "Meta", tooltipAmarillo: 0, tooltipRosa: 1 },
+    { name: "Nariño", tooltipAmarillo: 4, tooltipRosa: 3 },
+    { name: "Norte de Santander", tooltipAmarillo: 2, tooltipRosa: 0},
+    { name: "Putumayo", tooltipAmarillo: 4, tooltipRosa: 1 },
+    { name: "Quindío", tooltipAmarillo: 3, tooltipRosa: 0},
+    { name: "Risaralda", tooltipAmarillo: 4, tooltipRosa: 3 },
+    { name: "San Andrés y Providencia", tooltipAmarillo: 1, tooltipRosa: 1 },
+    { name: "Santander", tooltipAmarillo: 5, tooltipRosa: 2 },
+    { name: "Sucre", tooltipAmarillo: 3, tooltipRosa: 0 },
+    { name: "Tolima", tooltipAmarillo: 2, tooltipRosa: 3 },
+    { name: "Valle del Cauca", tooltipAmarillo: 5, tooltipRosa: 9 },
+    { name: "Vaupés", tooltipAmarillo: 0, tooltipRosa: 0 },
+    { name: "Vichada", tooltipAmarillo: 0, tooltipRosa: 0 }
+  ];
+
+  // Referencias a los tooltips
+  const tipLib   = document.getElementById("tooltipAmarillo");
+  const tipAuto  = document.getElementById("tooltipRosa");
+  const tipDept  = document.getElementById("tooltipName");
+
+  // Todos los <path> del SVG
+  const deptPaths = document.querySelectorAll(".mapWrapper svg path");
+
+  deptPaths.forEach((path) => {
+    path.addEventListener("mousemove", (e) => {
+      tipLib.style.display  = "block";
+      tipAuto.style.display = "block";
+      tipDept.style.display = "block";
+
+      const deptName = path.getAttribute("name");
+      const data = statsByDept.find((d) => d.name === deptName) ?? { libertad: 0, autonomia: 0 };
+
+      tipLib.textContent  = data.libertad;
+      tipAuto.textContent = data.autonomia;
+      tipDept.textContent = deptName;
+
+      // Posicionamiento relativo al cursor
+      tipLib.style.left  = `${e.pageX - 50}px`;
+      tipLib.style.top   = `${e.pageY - 50}px`;
+      tipAuto.style.left = `${e.pageX - 60}px`;
+      tipAuto.style.top  = `${e.pageY - 20}px`;
+      tipDept.style.left = `${e.pageX}px`;
+      tipDept.style.top  = `${e.pageY + 25}px`;
+    });
+
+    path.addEventListener("mouseleave", () => {
+      tipLib.style.display  = "none";
+      tipAuto.style.display = "none";
+      tipDept.style.display = "none";
+    });
+  });
+</script>
+
+<!-- =====  ESTILOS (heredan los que ya tenías)  ===== -->
+<style>
+  /* ----------------------------  ESTILOS GLOBALES  ---------------------------- */
+
+  /* 1️⃣  Titulares
+    ---------------------------------------------------------------------------
+    Sólo se redefine el color porque la tipografía ya vendrá heredada
+    del estilo base del proyecto. */
+  h1 {
+    color: #EDEECB;           /* Amarillo pastel usado como color corporativo */
+  }
+
+  /* --------------------------  LAYOUT GENERAL  -------------------------------- */
+
+  /* 2️⃣  Sección que agrupa mapa + panel de estadísticas
+    ---------------------------------------------------------------------------
+    - Flexbox coloca los dos elementos (mapWrapper y statsPanel) uno al lado
+      del otro y los centra.
+    - overflow: hidden evita que el SVG sobresalga si se escala.
+    - Se sitúa de forma absoluta para superponerse al resto del layout
+      (por ejemplo, sobre ilustraciones u otros fondos). */
+  .mapSection {
+    width: 100%;                                  /* Se expande todo el ancho */
+    display: flex;                                /* Eje principal horizontal */
+    align-items: center;                          /* Centra verticalmente hijos */
+    justify-content: center;                      /* Centra horizontalmente hijos */
+    overflow: hidden;                             /* Recorta cualquier desbordamiento */
+    height: calc(var(--alto) * 5.5 / 100);        /* Altura relativa al alto real de viewport */
+    position: absolute;                           /* Se superpone al flujo normal */
+    top: calc(var(--alto) * 25.6 / 100);          /* Desplazamiento vertical */
+    z-index: 1;                                   /* Por encima de otras capas */
+  }
+
+  /* ------------------------------  MAPA  -------------------------------------- */
+
+  /* 3️⃣  Contenedor del mapa SVG
+    ---------------------------------------------------------------------------
+    - width controla el espacio horizontal reservado.
+    - height fija la “caja” para mantener proporción.
+    - transform: scale reduce ópticamente el SVG sin alterar su viewBox. */
+  .mapWrapper {
+    width: 50%;                                   /* El mapa ocupa la mitad del ancho del bloque padre */
+    height: calc(var(--alto) * 9 / 100);          /* Alto medido en función de la variable --alto */
+    transform: scale(0.6);                        /* Disminuye tamaño visual al 60 % */
+  }
+
+  /* 4️⃣  Relleno y borde de cada departamento del mapa (SVG)
+    ---------------------------------------------------------------------------
+    👉  Importante: Astro encapsula estilos por defecto. El pseudo-selector
+        :global() indica que este estilo debe ser “global” para que alcance
+        al SVG inyectado (que está fuera del shadow CSS que genera Astro). */
+  :global(.mapWrapper svg path) {
+    fill: #a7b6b2;                                /* Relleno gris-verdoso */
+    stroke: #3b5a54;                              /* Borde verde oscuro */
+    cursor: pointer;                              /* Manito para indicar que son interactivos */
+  }
+
+  /* 5️⃣  Estado hover de los paths
+    ---------------------------------------------------------------------------
+    Al pasar el ratón sobre un departamento, el fill se oscurece para dar
+    feedback visual. */
+  :global(.mapWrapper svg path:hover) {
+    fill: #3b5a54;                                /* Mismo color que el stroke → efecto de “selección” */
+  }
+
+  /* ---------------------  ITEMS DEL PANEL DE ESTADÍSTICAS  -------------------- */
+
+  /* 6️⃣  Fila clicable (icono + texto)
+    --------------------------------------------------------------------------- */
+  .statItemLibertad,
+  .statItemAutonomia {
+    position: relative; 
+    display: flex;
+    align-items: center;                          /* Centra verticalmente el icono y el texto */
+    gap: 3vw;                                     /* Espacio fijo medido en viewport-width */
+    width: 100%;
+    height: calc(var(--alto) * 0.9 / 100);        /* Alto proporcional al viewport */
+    cursor: pointer;
+  }
+
+  /* 7️⃣  Círculos de color que contienen las ilustraciones de cada categoría */
+  .circleLibertad,
+  .circleAutonomia {
+    width: calc(var(--alto) * 0.80 / 100);        /* Diámetro proporcional */
+    height: calc(var(--alto) * 0.76 / 100);
+    border-radius: 50%;                           /* Convierte el cuadrado en círculo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .circleLibertad  { background: #f5b32a; }       /* Amarillo */
+  .circleAutonomia { background: #d87a85; }       /* Rosa-rojo */
+
+  /* ----------------------------  PANEL LATERAL  ------------------------------- */
+
+  /* 8️⃣  Contenedor de todo el listado de estadísticas
+    --------------------------------------------------------------------------- */
+  .statsPanel {
+    display: flex;
+    flex-direction: column;                       /* Coloca los <article> apilados */
+    width: 60%;                                   /* Más ancho que mapWrapper (~a gusto) */
+    height: calc(var(--alto) * 5.05 / 100);
+    gap: calc(var(--alto) * 0.07 / 100);          /* Separación vertical entre bloques */
+  }
+
+  /* Textos dentro del panel */
+  .statsPanel span {
+    font-size: calc(var(--alto) * 0.23 / 100);    /* Tipografía responsive */
+    color: #EDEECB;                               /* Mismo amarillo pastel que h1 */
+  }
+
+  /* ------------------  Texto desplegable (descripción larga)  ----------------- */
+
+  .statDetailLibertad,
+  .statDetailAutonomia {
+    display: none;                                /* Se muestran sólo cuando JS lo indica */
+    width: 45%;
+    margin-left: 9vw;
+    background: rgba(43, 58, 37, 0.5);            /* Verde oscuro translúcido */
+    border-radius: 0.7vw;
+  }
+  .detailText {
+    margin: 1vw;
+    font-size: calc(var(--alto) * 0.13 / 100);
+    white-space: pre-line;                        /* Respeta saltos de línea en el string */
+    color: #EDEECB;
+    display: block;
+  }
+
+  /* ------------------  Líneas decorativas (dividers)  ------------------------- */
+
+  /* Conectores visuales tipo línea punteada desde el mapa hacia los ítems */
+
+  .statItemLibertad::before,
+  .statItemAutonomia::before {
+    content: "";
+    position: absolute;
+    left: 0;                                  /* Desde el borde izquierdo del panel */
+    top: 50%;                                 /* Centrado verticalmente */
+    width: 9vw;                               /* Longitud de la línea (ajústalo si quieres que llegue al mapa) */
+    height: 1px;
+    border-bottom: 1.5px dotted #f5b32a;      /* Línea punteada amarilla */
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .statItemAutonomia::before {
+    border-bottom-color: #d87a85;             /* Línea punteada rosa para el segundo ítem */
+  }
+
+  /* ------------------------  TOOLTIP-OVERLAY DEL MAPA  ------------------------ */
+
+  #tooltipAmarillo,
+  #tooltipRosa,
+  #tooltipName {
+    position: absolute;                           /* Flotan sobre todo */
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    pointer-events: none;                         /* El cursor atraviesa el tooltip */
+    z-index: 10;                                  /* Por encima del propio mapa */
+    display: none;                                /* JS los muestra/oculta */
+    color: #fff;
+  }
+  #tooltipAmarillo { background: #f5b32a; }       /* Amarillo - coincide con círculo */
+  #tooltipRosa     { background: #d87a85; }       /* Rosa  - coincide con círculo */
+  #tooltipName     { background: #000;    }       /* Negro (etiqueta de nombre) */
+
+  /* ---------------------------  TOOLTIP EN PANEL  ----------------------------- */
+
+  .statTooltip {
+    visibility: hidden;                           /* Oculto por defecto */
+    opacity: 0;
+    transition: opacity 0.3s;                     /* Desvanecido suave */
+    position: absolute;
+    bottom: 125%;                                 /* Aparece sobre el icono */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    background: #333;
+    color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+  }
+  /* Muestra el tooltip cuando el usuario pasa el mouse por el artículo */
+  .statItemLibertad:hover .statTooltip,
+  .statItemAutonomia:hover .statTooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+
+</style>

@@ -1,0 +1,520 @@
+<section class="cards-info">
+  <!-- Contenedor para Investigación -->
+  <div class="card-container-investigacion">
+    <div class="card-investigacion">
+      <embed
+        class="pdf-viewer"
+        src="assets/Silencios_2024.pdf"
+        type="application/pdf"
+        width="100%"
+        height="100%"
+      />
+    </div>
+    <button class="descargar-pdf-btn">Descargar</button>
+
+    <div class="card-text-investigacion">
+      <h3 id="titulo-investigacion">Investigación</h3>
+      <span lang="es">
+        Con ojos de asombro, el cóndor observa el páramo desde las alturas y
+        analiza el paisaje. Por eso, cuestionamos el panorama político y el
+        contexto electoral con la investigación:
+        <br /><br />
+        <b>Silencios estratégicos:</b>
+        Un análisis de las elecciones territoriales en el Caribe y pacífico colombiano
+        (2023) Allí se realiza un análisis profundo de las elecciones territoriales
+        de 2023 en las regiones del Caribe y el Pacífico colombiano, centrándose
+        en la participación política de mujeres y personas LGTBIQ+. La investigación
+        estudia cómo los discursos conservadores y antigénero han permeado el panorama
+        político, así como las estrategias utilizadas por candidatos y partidos para
+        ocultar sus posturas respecto a los derechos de estos grupos.
+      </span>
+    </div>
+  </div>
+
+  <!-- Contenedor para Diplomado -->
+  <div class="card-container-diplomado">
+    <div class="card-text-diplomado">
+      <h3 id="titulo-diplomado">
+        <span class="tituloMovil">Diplomado: </span> Herramientas <br /> Para La
+        Investigación Comunitaria, Colaborativa, La Paz Y La Creación
+      </h3>
+      <p lang="es">
+        Tuvimos la segunda versión del diplomado en investigación, 
+        la cual buscó contribuir a la formación de mujeres 
+        y personas trans jóvenes que lideran organizaciones de 
+        base comunitaria, por medio de un proceso pedagógico 
+        que dio a conocer los fundamentos conceptuales y metodológicos 
+        de perspectivas críticas como la investigación acción participativa <br
+        />
+        y la investigación colaborativa. Así mismo, el diplomado 
+        motivó a cada integrante a realizar un ejercicio de 
+        investigación teniendo en cuenta perspectivas críticas de 
+        investigación y enfoques interseccionales. Se abordaron 
+        distintas perspectivas y enfoques de investigación comunitaria 
+        en los cuales se tuvieron en cuenta el enfoque interseccional,
+        antirracista, anticapacitista y transincluyente.
+      </p>
+    </div>
+  </div>
+
+  <!-- Contenedor para Laboratorio de Género -->
+  <div class="card-container-genero">
+    <div class="card-text-genero">
+      <h3 id="titulo-genero">Laboratorio de género y feminismos</h3>
+      <span lang="es">
+        Y emprendimos un nuevo camino con el laboratorio
+        de género y feminismos. Este tuvo como objetivo
+        brindar conocimientos sobre género y feminismos
+        para el fortalecimiento de los procesos organizativos
+        en los diversos activismos de mujeres y personas
+        trans. Se elaboró con la intención de contribuir a la 
+        formación de mujeres y personas trans jóvenes que 
+        lideran organizaciones de base comunitaria que trabajan 
+        con Lunaria, por medio de un proceso pedagógico 
+        para compartir ideas y fundamentos de algunos feminismos: 
+        negros, campesinos y transfeminismos.
+      </span>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Oculta el elemento solo si existe
+    const char6 = document.querySelector(".character6");
+    if (char6) char6.style.display = "none";
+
+    // Agrega el evento solo si el botón existe
+    const btn = document.querySelector(".descargar-pdf-btn");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        const link = document.createElement("a");
+        link.href = "assets/Silencios_2024.pdf";
+        link.download = "Silencios_2024.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+    }
+  });
+</script>
+
+<style>
+  .cards-info {
+    position: absolute;
+    width: 90%;
+    height: calc(var(--alto) * 5.79 / 100);
+    z-index: 1;
+    left: 6%;
+    top: calc(var(--alto) * 58.1 / 100);
+    align-items: center;
+  }
+
+  .card-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--alto) * 0.06 / 100);
+    width: 80%;
+    max-width: calc(var(--alto) * 8.28 / 100);
+  }
+
+  .card-text {
+    flex: 1;
+    font-size: calc(var(--alto) * 0.06 / 100);
+    color: #1b3a4b;
+    line-height: 1.6;
+  }
+
+  .card-text h3 {
+    font-size: calc(var(--alto) * 0.16 / 100);
+    color: #1b3a4b;
+    margin-bottom: calc(var(--alto) * 0.14 / 100);
+  }
+
+  .card-text p {
+    font-size: calc(var(--alto) * 0.09 / 100);
+    color: #1b3a4b;
+  }
+  p b {
+    font-weight: bold;
+    font-size: calc(var(--alto) * 0.19 / 100);
+    color: #eeefcc;
+  }
+
+  .card-container-investigacion {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: calc(var(--alto) * 0.1 / 100);
+  }
+
+  .card-investigacion {
+    width: 45%;
+    height: calc(var(--alto) * 2.76 / 100);
+    background-color: #fffaf0;
+    border-radius: 20px;
+    box-shadow: 0 0 0 calc(var(--alto) * 0.17 / 100) #f5b32a;
+    flex-shrink: 0;
+    font-family: "Lato", sans-serif;
+    margin-left: 6%;
+    padding: calc(var(--alto) * 0.08 / 100);
+  }
+  .pdf-viewer {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 15px;
+    pointer-events: auto; /* Permite interactuar con el PDF */
+  }
+
+  .card-text-investigacion {
+    flex: 1;
+    text-align: left;
+    width: 50%;
+    color: #eeefcc;
+    padding-left: 3%;
+  }
+  .card-text-investigacion span {
+    width: 75.5%;
+    hyphens: auto;
+    font-size: calc(var(--alto) * 0.14 / 100);
+    display: block;
+    margin-top: calc(var(--alto) * 0.1 / 100);
+    margin-left:;
+  }
+
+  .descargar-pdf-btn {
+    position: absolute;
+    top: calc(var(--alto) * 3.4 / 100);
+    left: 43%;
+    transform: translateX(-50%);
+    width: calc(var(--alto) * 1.1 / 100);
+    height: calc(var(--alto) * 0.24 / 100);
+    background-color: #f5b32a;
+    border-radius: 0.8vw;
+    font-size: 1vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0.5vw 1vw;
+    color: #000; /* Color del texto */
+    font-family: "Lato", sans-serif;
+    font-weight: 600;
+    z-index: 10;
+  }
+
+  /* Efecto hover */
+  .descargar-pdf-btn:hover {
+    background-color: #d6961e;
+    transform: translateX(-50%) scale(1.02);
+  }
+
+  /* Efecto al hacer clic */
+  .descargar-pdf-btn:active {
+    transform: translateX(-50%) scale(0.95);
+  }
+  .card-text-investigacion h3 {
+    font-size: calc(var(--alto) * 0.29 / 100);
+    color: #eeefcc;
+    margin-top: calc(var(--alto) * -0.91 / 100);
+    margin-left: 8%;
+  }
+
+  .card-text-investigacion p {
+    font-size: calc(var(--alto) * 0.15 / 100);
+    line-height: calc(var(--alto) * 0.19 / 100);
+  }
+
+  .card-container-diplomado {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: calc(var(--alto) * 0.12 / 100);
+    position: relative;
+    left: calc(var(--alto) * 0.7 / 100);
+  }
+
+  .card-text-diplomado {
+    flex: 1;
+    max-width: 60%; /* Control del ancho del texto */
+    color: #daa520;
+    padding-right: 5%; /* Espaciado derecho */
+    margin-left: auto; /* Empuja el contenido a la derecha */
+  }
+
+  .card-text-diplomado h3 {
+    font-size: calc(var(--alto) * 0.11 / 100);
+    line-height: calc(var(--alto) * 0.3 / 100) !important;
+    color: #eeefcc;
+    margin-top: calc(var(--alto) * 2.4 / 100);
+    margin-left: 5%;
+    margin-right: 26%;
+    text-align: left;
+  }
+
+  .card-text-diplomado p {
+    width: 65%;
+    hyphens: auto;
+    color: #eeefcc;
+    line-height: 1.6;
+    margin-left: 5%;
+    margin-right: 15%;
+    text-align: rigth;
+
+    font-size: calc(var(--alto) * 0.15 / 100);
+    line-height: calc(var(--alto) * 0.19 / 100);
+  }
+
+  .card-container-genero {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: calc(var(--alto) * 0.14 / 100);
+    position: relative;
+    top: calc(var(--alto) * 1.7 / 100);
+  }
+
+  .genero-card {
+    width: 37%;
+    background-color: #f5b32a;
+    border-radius: 35px;
+    margin-top: calc(var(--alto) * 2.2 / 100);
+    margin-left: 2%;
+    position: absolute;
+  }
+
+  .card-text-genero {
+    color: #ff69b4;
+    width: 55%;
+    margin-left: 50%;
+  }
+
+  .card-text-genero h3 {
+    font-size: calc(var(--alto) * 0.11 / 100);
+    line-height: calc(var(--alto) * 0.3 / 100) !important;
+    color: #eeefcc;
+    line-height: 1.6;
+    margin-top: calc(var(--alto) * 3 / 100);
+    margin-left: 5%;
+    margin-right: 28%;
+    text-align: justify;
+  }
+
+  .card-text-genero span {
+    hyphens: auto;
+    width: 63.5%;
+    border-radius: 15px;
+    color: #eeefcc;
+    font-size: calc(var(--alto) * 0.15 / 100);
+    display: block;
+    text-align: left;
+  }
+
+  #titulo-investigacion {
+    color: #eeefcc;
+    position: absolute;
+    top: calc(var(--alto) * 0 / 100);
+    left: 1%;
+  }
+
+  #titulo-diplomado {
+    font-size: calc(var(--alto) * 0.28 / 100);
+    color: #eeefcc;
+    line-height: 1;
+    margin-left: 5%;
+    margin-right: 28%;
+    text-align: flex-start;
+    font-family: "Lato", sans-serif;
+    position: relative;
+    left: 0;
+  }
+
+  #titulo-genero {
+    width: 54%;
+    font-size: calc(var(--alto) * 0.28 / 100) !important;
+    color: #eeefcc !important;
+    font-family: "Lato", sans-serif !important;
+    left: calc(var(--alto) * 6 / 100);
+    margin-top: calc(var(--alto) * 2.3 / 100);
+    line-height: 1.3;
+    margin-left: 0%;
+  }
+
+  @media (max-width: 431px) {
+    /* Tus estilos aquí */
+
+    .cards-info {
+      height: calc(var(--alto) * 5.79 / 100);
+      top: calc(var(--alto) * 57.4 / 100);
+    }
+
+    .card-container-diplomado {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      align-items: center;
+      gap: calc(var(--alto) * 0.12 / 100);
+      position: relative;
+      left: 0;
+    }
+
+    #titulo-diplomado {
+      width: 80%;
+      display: block;
+      margin-top: calc(var(--alto) * 1.66 / 100);
+      font-size: calc(var(--alto) * 0.16 / 100);
+      line-height: calc(var(--alto) * 0.01 / 100);
+      margin-left: 0;
+      margin-right: 0;
+      position: initial;
+    }
+
+    #titulo-diplomado span {
+      font-size: calc(var(--alto) * 0.28 / 100);
+      line-height: 1;
+      text-align: flex-start;
+      margin-right: 0;
+      font-weight: bold;
+    }
+
+    #titulo-investigacion {
+      width: 60%;
+      top: calc(var(--alto) * 0.4 / 100);
+      right: 1%;
+      left: auto;
+      font-size: calc(var(--alto) * 0.22 / 100);
+      line-height: calc(var(--alto) * 0.04 / 100);
+    }
+
+    #titulo-genero {
+
+      width: 76%;
+      display: flex;
+      margin-top: calc(var(--alto) * 0.5 / 100);
+      font-size: calc(var(--alto) * 0.16 / 100);
+      line-height: calc(var(--alto) * 0.01 / 100);
+      margin-left: 0;
+      margin-right: 0;
+      position: initial;
+      align-self: flex-start;
+      font-weight: bold;
+    }
+    
+
+    .card-container-investigacion {
+      flex-direction: column;
+      align-items: center;
+      gap: calc(var(--alto) * 0.1 / 100);
+    }
+
+    .card-investigacion {
+      width: 70%;
+      height: calc(var(--alto) * 1 / 100);
+      border-radius: 10px;
+      box-shadow: 0 0 0 calc(var(--alto) * 0.11 / 100) #f5b32a;
+      font-family: "Lato", sans-serif;
+      padding: calc(var(--alto) * 0.08 / 100);
+      margin: 0;
+    }
+
+    .descargar-pdf-btn {
+      position: initial;
+      transform: translateX(40%);
+      width: 40%;
+      height: calc(var(--alto) * 0.24 / 100);
+      border-radius: 3vw;
+      font-size: calc(var(--alto) * 0.14 / 100);
+      margin-top: calc(var(--alto) * 0.1 / 100);
+    }
+
+    .card-text-investigacion {
+      text-align: left;
+      width: 80%;
+      padding-left: 0;
+    }
+
+    .card-text-investigacion span {
+      width: 100%;
+      hyphens: manual;
+      font-size: calc(var(--alto) * 0.1 / 100);
+      display: block;
+      margin-top: calc(var(--alto) * 0.1 / 100);
+    }
+
+    .card-text-diplomado {
+      max-width: none;
+      width: 100%; /* Control del ancho del texto */
+      padding-right: 0; /* Espaciado derecho */
+      margin-left: 0; /* Empuja el contenido a la derecha */
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-text-diplomado h3 {
+      font-size: calc(var(--alto) * 0.09 / 100);
+      line-height: calc(var(--alto) * 0.22 / 100) !important;
+      font-weight: 100;
+      margin: 0;
+      margin-top: calc(var(--alto) * 2.4 / 100);
+    }
+
+    .card-text-diplomado p {
+      width: 80%;
+      font-weight:normal;
+      margin: 0;
+      margin-top: calc(var(--alto) * 0.19 / 100);
+      text-align: rigth;
+      hyphens: auto;
+      font-size: calc(var(--alto) * 0.109 / 100);
+      line-height: calc(var(--alto) * 0.13 / 100);
+    }
+
+    .card-container-genero {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+    top: calc(var(--alto) * 1.7 / 100);
+  }
+
+    .card-text-genero {
+    width: 80%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card-text-genero h3 {
+    font-size: calc(var(--alto) * 0.09 / 100);
+    line-height: calc(var(--alto) * 0.31 / 100) !important;
+    font-weight: 100;
+    margin: 0;
+    margin-top: calc(var(--alto) * 0.4 / 100);
+    hyphens: auto;
+  }
+
+  .card-text-genero span {
+      width: 100%;
+      font-weight:normal;
+      margin: 0;
+      margin-top: calc(var(--alto) * 0.19 / 100);
+      text-align: rigth;
+      hyphens: auto;
+      font-size: calc(var(--alto) * 0.108 / 100);
+      line-height: calc(var(--alto) * 0.13 / 100);
+  }
+
+  .pdf-viewer {
+    height: calc(var(--alto) * 1 / 100);
+  }
+
+  }
+</style>

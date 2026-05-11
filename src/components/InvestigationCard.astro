@@ -1,0 +1,149 @@
+---
+// InvestigacionCard.astro
+// Standalone card component displaying an embedded PDF with download button and research description.
+
+export interface Props {
+  pdfSrc?: string;
+  downloadName?: string;
+  title?: string;
+  description?: string;
+}
+
+const {
+  pdfSrc = "",
+  downloadName = "Silencios-Estrategicos-Investigacion.pdf",
+  title = "Investigación",
+  description = `Con ojos de asombro, el cóndor observa el páramo
+  desde las alturas y analiza el paisaje. Por eso, cuestionamos el panorama político y el contexto electoral con la
+  investigación:<br><br><b>Silencios estratégicos: Un análisis de las elecciones territoriales en el Caribe y Pacífico colombiano (2023)</b><br>
+  Allí se realiza un análisis profundo de las elecciones territoriales de 2023 en las regiones del Caribe y el Pacífico
+  colombiano, centrándose en la participación política de mujeres y personas LGTBIQ+. La investigación estudia
+  cómo los discursos conservadores y antigénero han permeado el panorama político, así como las estrategias utilizadas
+  por candidatos y partidos para ocultar sus posturas respecto a los derechos de estos grupos.`
+} = Astro.props;
+---
+
+<div class="research-card-container">
+  <div class="pdf-section">
+    <iframe
+      class="pdf-frame"
+      src={pdfSrc}
+      title={title}
+      loading="lazy"
+    />
+    <button
+      class="download-button"
+      data-pdf={pdfSrc}
+      data-name={downloadName}
+    >
+      Descargar
+    </button>
+  </div>
+  <div class="text-section">
+    <h3 class="title">{title}</h3>
+    <p set:html={description} />
+  </div>
+</div>
+
+<script type="module">
+  window.addEventListener("DOMContentLoaded", () => {
+    const hiddenElement = document.querySelector(".character6");
+    if (hiddenElement instanceof HTMLElement) {
+      hiddenElement.style.display = "none";
+    }
+
+    const button = document.querySelector(".download-button");
+    if (button instanceof HTMLButtonElement) {
+      button.addEventListener("click", () => {
+        const link = document.createElement("a");
+        link.href = button.getAttribute("data-pdf") ?? "";
+        link.download = button.getAttribute("data-name") ?? "document.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+    }
+  });
+</script>
+
+<style scoped>
+.research-card-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: calc(var(--alto) * 0.10 / 100);
+}
+
+.pdf-section {
+  width: calc(var(--alto) * 4.9 / 100);
+  height: calc(var(--alto) * 2.76 / 100);
+  background-color: #fffaf0;
+  border-radius: 20px;
+  box-shadow: 0 0 0 calc(var(--alto) * 0.17 / 100) #f5b32a;
+  flex-shrink: 0;
+  font-family: 'Roboto', 'Courier New', Courier, monospace;
+  margin-left: 6%;
+  padding: calc(var(--alto) * 0.08 / 100);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.pdf-frame {
+  width: 100%;
+  height: 90%;
+  border: none;
+  border-radius: 15px;
+  pointer-events: auto;
+}
+
+.download-button {
+  position: absolute;
+  bottom: calc(var(--alto) * 0.5 / 100);
+  right: calc(var(--alto) * 0.5 / 100);
+  width: calc(var(--alto) * 1.10 / 100);
+  height: calc(var(--alto) * 0.24 / 100);
+  background-color: #f5b32a;
+  border-radius: 0.8vw;
+  font-size: 1vw;
+  font-family: 'Lato', sans-serif;
+  font-weight: 600;
+  color: #0e3d37;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0.5vw 1vw;
+}
+
+.download-button:hover {
+  background-color: #d6961e;
+  transform: scale(1.02);
+}
+
+.download-button:active {
+  transform: scale(0.95);
+}
+
+.text-section {
+  flex: 1;
+  text-align: left;
+  color: #eeefcc;
+  margin-left: 8%;
+}
+
+.text-section .title {
+  font-size: calc(var(--alto) * 0.29 / 100);
+  margin-top: calc(var(--alto) * -0.91 / 100);
+}
+
+.text-section p {
+  font-size: calc(var(--alto) * 0.19 / 100);
+  line-height: calc(var(--alto) * 0.20 / 100);
+  margin-top: calc(var(--alto) * -1.1 / 100);
+  white-space: pre-line;
+}
+</style>

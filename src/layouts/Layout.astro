@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/svg+xml" href="assets/logo/logoIcono.webp" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Fondo Lunaria informe 2024</title>
+
+    <!-- Tipografía Lato de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  
+  </head>
+
+  <body>
+    <slot />
+    
+  </body>
+</html>
+
+<style>
+
+  @font-face {
+  font-family: 'Pogonia';
+  src: url('../../public/fonts/pogonia-medium.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Lato-Italic';
+  src: url('../../public/fonts/Lato-Italic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'PogoniaBold';
+  src: url('../../public/fonts/pogonia-bold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Lato-Light';
+  src: url('../../public/fonts/Lato-Light.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+  :root {
+    --ancho: 100%;
+    --alto: calc(100vw*9.5625);
+  }
+
+  html, body, * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Lato', sans-serif !important;
+  }
+
+  body {
+  overflow-x: hidden; /* evita desbordamientos horizontales accidentales */
+}
+
+.fondo {
+  position: absolute; /* requerido para que z-index funcione */
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: var(--ancho);
+  height: var(--alto);
+}
+
+/** 
+@media (max-width: 431px) {
+  :root {
+    --ancho: 100%;
+    --alto: calc(100vw*36.2);
+  }
+
+}
+*/
+</style>
+
+<script>
+  
+</script>
